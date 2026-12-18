@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-session-bridge"
+version = "0.3.0"
+description = "Local Codex and Claude Code conversation history conversion"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+session-bridge = "session_bridge.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["session_bridge*"]
+
+[tool.setuptools.package-data]
+session_bridge = ["web/*.html"]

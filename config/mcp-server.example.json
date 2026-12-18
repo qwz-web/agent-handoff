@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "session-bridge": {
+      "command": "/usr/bin/python3",
+      "args": [
+        "/path/to/agent-handoff/bridge_server.py",
+        "mcp",
+        "--state-dir",
+        "/path/to/agent-handoff/.session-bridge/backend"
+      ]
+    }
+  }
+}

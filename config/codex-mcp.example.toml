@@ -1,0 +1,11 @@
+[mcp_servers.session_bridge]
+command = "/usr/bin/python3"
+args = [
+  "/path/to/agent-handoff/bridge_server.py",
+  "mcp",
+  "--state-dir",
+  "/path/to/agent-handoff/.session-bridge/backend",
+  # 如 codex 不在 PATH 且未安装在默认位置，可取消下方注释并指定绝对路径
+  # "--codex-bin",
+  # "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
+]

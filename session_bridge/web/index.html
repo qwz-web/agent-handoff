@@ -1,0 +1,1297 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>会话转换控制台 · AI 应用总控台</title>
+  <style nonce="__UI_NONCE__">
+    :root{--bg:#f6f7fb;--surface:#fff;--ink:#242638;--muted:#898d9f;--sub:#656a80;--line:#e9ebf2;--accent:#7260d8;--accent-hover:#6250c5;--soft:#f0edfc;--green:#4a8473;--green-soft:#edf5f1;--orange:#ad7855;--orange-soft:#faf1e9;--sidebar:232px;--shadow:0 3px 14px #26263803}
+    *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}button,input{font:inherit}button{cursor:pointer;color:inherit;border:1px solid transparent;background:transparent;border-radius:9px;transition:background .16s,border-color .16s,color .16s}button,input{outline:none}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bfb4f5;outline-offset:3px}button:hover:not(:disabled){background:#f3f3f8}h1,h2,h3,p{margin:0}h2{font-size:15px;font-weight:650}h3{font-size:14px;font-weight:650}svg{display:block;flex-shrink:0;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}button svg{pointer-events:none}code{font:11px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}input{width:100%;min-width:0;background:transparent;color:var(--ink);border:0}input::placeholder{color:#a3a7b7}[hidden]{display:none!important}.muted{color:var(--muted)}.row{display:flex;align-items:center;gap:9px}.space{justify-content:space-between}.icon-button{display:grid;place-items:center;width:31px;height:31px;color:var(--muted);border:1px solid var(--line);background:#fff;border-radius:8px}.icon-button svg{width:16px;height:16px}.button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 13px;font-size:12px;font-weight:550;border:1px solid var(--line);background:#fff}.button svg{width:15px;height:15px}.primary{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 3px 7px #7260d81a}.primary:hover:not(:disabled){background:var(--accent-hover);border-color:var(--accent-hover)}.text-button{padding:4px 2px;font-size:12px;color:var(--accent)}.tag{display:inline-flex;align-items:center;padding:2px 7px;border-radius:5px;font-size:10px;font-weight:500;line-height:1.6;color:var(--accent);background:var(--soft)}.tag.subtle{background:#f2f3f7;color:var(--muted)}.tag.warm{color:var(--orange);background:var(--orange-soft)}.tag.green{color:var(--green);background:var(--green-soft)}.eyebrow{font-size:10px;letter-spacing:1.5px;font-weight:600;color:var(--muted)}
+    .sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);display:flex;flex-direction:column;background:var(--surface);border-right:1px solid var(--line);z-index:3}.brand{height:83px;padding:0 22px;display:flex;align-items:center;gap:11px;flex-shrink:0}.brand-mark{width:35px;height:35px;display:grid;place-items:center;border-radius:11px;color:#fff;background:#7462d6;box-shadow:0 4px 9px #7260d827}.brand-mark svg{width:21px;height:21px}.brand-name{font-size:15px;font-weight:700;letter-spacing:.2px}.brand-sub{font-size:9px;letter-spacing:1.7px;color:#a0a3b3;margin-top:1px}.navigation{padding:8px 16px 23px;border-bottom:1px solid var(--line)}.nav-item{width:100%;padding:10px 12px;display:flex;align-items:center;gap:10px;color:var(--sub);font-size:12px;text-align:left;margin:3px 0}.nav-item svg{width:17px;height:17px}.nav-item.active{color:var(--accent);background:var(--soft);font-weight:600}.nav-item .nav-arrow{margin-left:auto;width:13px;height:13px}.project-section{padding:23px 14px 0;display:flex;flex-direction:column;min-height:0;flex:1}.section-label{padding:0 10px;margin-bottom:13px;display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.4px}.section-count{font-size:10px;font-weight:500;color:#a5a8b5}.search-field{display:flex;align-items:center;gap:8px;background:#f7f8fb;border:1px solid var(--line);border-radius:8px;padding:7px 10px;color:#a1a5b5}.search-field svg{width:15px;height:15px}.search-field input{font-size:12px}.project-search{margin:0 8px 12px}.project-list{overflow:auto;scrollbar-width:thin;scrollbar-color:#e0deec transparent;padding:0 2px 12px;min-height:80px}.project-item{width:100%;text-align:left;display:flex;align-items:center;gap:9px;padding:9px 10px;font-size:12px;color:var(--sub);margin-bottom:3px}.project-item svg{width:16px;height:16px;color:#a3a8b9}.project-item .project-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.project-item[aria-current="page"]{background:var(--soft);color:var(--accent);font-weight:600}.project-item[aria-current="page"] svg{color:var(--accent)}.project-dot{width:5px;height:5px;border-radius:50%;background:var(--accent)}.project-empty{font-size:11px;color:var(--muted);padding:16px 10px}.sidebar-bottom{flex-shrink:0;padding:15px 22px 18px;border-top:1px solid var(--line);background:#fff}.sidebar-bottom summary{list-style:none;cursor:pointer;font-size:12px;color:var(--sub);display:flex;align-items:center;gap:8px}.sidebar-bottom summary::-webkit-details-marker{display:none}.sidebar-bottom summary svg{width:16px;height:16px}.manual-form{padding:12px 0 3px}.manual-form label{font-size:11px;color:var(--muted);display:block;margin-bottom:7px}.manual-form input{padding:8px;border:1px solid var(--line);border-radius:7px;font-size:11px}.manual-form .button{width:100%;margin-top:8px}.local-note{display:flex;align-items:center;gap:6px;font-size:10px;color:#9b9faf;margin-top:16px}.local-note svg{width:12px;height:12px}
+    .workspace{margin-left:var(--sidebar);min-height:100vh}.topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:#ffffffb3}.breadcrumbs{font-size:12px;color:var(--muted);gap:10px}.breadcrumbs svg{width:15px;height:15px}.breadcrumbs .divider{color:#c5c8d3}.breadcrumbs strong{font-weight:500;color:var(--sub)}.topbar-right{gap:15px}.connection{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--sub);white-space:nowrap}.connection:before{content:"";width:5px;height:5px;background:#79ab93;border-radius:50%;box-shadow:0 0 0 3px #79ab930d}.connection[data-error="true"]{color:#b25d67}.connection[data-error="true"]:before{background:#bc6b76}.local-badge{color:#9b9faf;font-size:10px;border-left:1px solid var(--line);padding-left:15px;letter-spacing:.6px}.content{max-width:1580px;margin:auto;padding:32px}.page-header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:25px}.page-title{display:flex;align-items:center;gap:12px;margin:6px 0 7px}h1{font-size:26px;font-weight:700;letter-spacing:-.7px;line-height:1.35;overflow-wrap:anywhere}.project-icon{width:39px;height:39px;display:grid;place-items:center;border:1px solid #e5e0f7;border-radius:12px;color:var(--accent);background:var(--soft);flex-shrink:0}.project-icon svg{width:21px;height:21px}.project-path{font-size:11px;color:#969aaa;display:block;max-width:720px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.header-caption{font-size:11px;color:var(--muted);text-align:right;line-height:1.8;flex-shrink:0}.header-caption strong{font-size:12px;color:var(--sub);font-weight:500}.body-grid{display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:24px;align-items:start}.main-column{min-width:0}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}.stat{padding:17px 17px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:var(--shadow)}.stat-top{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--muted);gap:5px}.stat-top svg{width:15px;height:15px;color:#aaa4c3}.stat-value{font-size:29px;font-weight:650;line-height:1.2;letter-spacing:-1.2px;margin-top:10px}.stat-value b{font-weight:650}.stat-value span{font-size:10px;color:var(--muted);font-weight:400;letter-spacing:0;margin-left:5px}.stat-provider{font-size:11px}.stat.codex .stat-value{color:var(--green)}.stat.claude .stat-value{color:var(--orange)}.panel{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.panel-heading{padding:20px 21px 0;display:flex;align-items:center;justify-content:space-between;gap:10px}.panel-heading h2{display:flex;align-items:center;gap:9px}.count-pill{font-size:10px;font-weight:500;color:#9591ac;background:#f4f2fa;min-width:21px;height:20px;display:grid;place-items:center;border-radius:5px}.list-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:19px 21px 15px}.tabs{display:flex;padding:3px;background:#f5f5f9;border:1px solid #f0f0f5;border-radius:8px;flex-shrink:0}.tab{padding:5px 10px;color:var(--muted);font-size:11px;line-height:1.5;white-space:nowrap}.tab[aria-selected="true"]{background:#fff;box-shadow:0 1px 5px #24263810;color:var(--ink);font-weight:600}.conversation-search{max-width:190px;background:#fff;padding:7px 9px}.source-count{font-size:10px;color:#9a9dad;padding:0 22px 10px}.source-list{padding:0 11px 11px;display:grid;align-content:start;gap:5px;max-height:max(350px,calc(100vh - 427px));min-height:245px;overflow:auto;scrollbar-width:thin;scrollbar-color:#e1ddec transparent}.source-item{width:100%;padding:15px 12px;display:flex;align-items:flex-start;gap:12px;text-align:left;border:1px solid transparent;border-radius:9px;position:relative;background:#fff}.source-item:hover:not(:disabled){background:#f9f9fc}.source-item[aria-pressed="true"]{background:#f6f4fd;border-color:#e6e0f8}.source-item[aria-pressed="true"]:before{content:"";position:absolute;left:-1px;top:21px;bottom:21px;width:3px;border-radius:0 3px 3px 0;background:var(--accent)}.provider-icon{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;flex-shrink:0;background:#f7f8fb;color:var(--sub)}.provider-icon.codex{color:var(--green);background:#f0f6f3;border-color:#e9f1ed}.provider-icon.claude{color:var(--orange);background:#fcf3eb;border-color:#f5e9de}.provider-icon svg{width:18px;height:18px}.source-text{min-width:0;flex:1}.source-title{display:block;font-weight:600;font-size:13px;line-height:1.7;overflow-wrap:anywhere}.source-meta{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:6px;font-size:10px;color:#999dad}.source-time{font-size:10px;color:#a2a5b4;white-space:nowrap;padding-top:4px}.source-path{display:block;color:#a3a6b6;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:7px}.panel-footer{padding:11px 21px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:10px;color:#a0a3b2}.panel-footer svg{width:12px;height:12px}.empty{color:var(--muted);padding:40px 22px;text-align:center;font-size:12px;align-self:center}.empty-symbol{width:40px;height:40px;display:grid;place-items:center;margin:0 auto 12px;color:#b3accb;background:#f6f4fb;border-radius:12px}.empty-symbol svg{width:21px;height:21px}.empty strong{display:block;color:var(--sub);font-size:13px;font-weight:550;margin-bottom:5px}.empty p{font-size:11px;line-height:1.85}.skeleton{height:74px;margin:6px 0;background:linear-gradient(100deg,#f6f6fa 30%,#fcfcff 50%,#f6f6fa 70%);background-size:250% 100%;border-radius:9px;animation:shimmer 1.8s infinite}@keyframes shimmer{to{background-position:-150% 0}}
+    .inspector{display:grid;gap:16px}.task-detail{padding:19px 20px;border-top:1px solid var(--line)}.task-state{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--green);margin:10px 0 16px}.task-state:before{content:"";width:5px;height:5px;background:#7fba9b;border-radius:50%}.switches{display:grid;grid-template-columns:1fr 1fr;gap:8px}.switches .button{font-size:11px;padding:9px 5px;gap:5px}.task-actions{margin-top:13px;display:flex;align-items:center;gap:9px}.task-actions .text-button{font-size:11px}.activation{padding:12px;background:#f3f8f5;border:1px solid #e3eee7;border-radius:8px;margin-top:14px}#activation-title{font-size:11px;color:var(--green);font-weight:600}.activation code{display:block;color:#698476;font-size:10px;margin:8px 0;white-space:pre-wrap}.activation .button{font-size:10px;padding:5px 9px;border-color:#dfe9e3;color:var(--green)}.task-path{margin-top:5px;font-size:10px;color:#a3a6b5;overflow-wrap:anywhere}.saved-tasks{padding:0 10px 10px;display:grid;gap:4px;max-height:235px;overflow:auto}.task{display:flex;align-items:center;gap:9px;text-align:left;padding:10px 9px;width:100%;border-radius:8px;border:1px solid transparent}.task.selected{background:#f7f5fd;border-color:#eeebf8}.task-marker{width:26px;height:26px;display:grid;place-items:center;border-radius:7px;background:#f4f3f9;color:#aba5c2;flex-shrink:0}.task-marker svg{width:13px;height:13px}.task-text{min-width:0;flex:1}.task-title{display:block;font-size:11px;font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.task-sub{display:block;color:#a0a4b3;font-size:9px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.saved-tasks .empty{padding:18px 12px;font-size:11px}.guide{padding:3px 9px;color:var(--muted)}.guide-title{font-size:10px;letter-spacing:.3px;font-weight:550;margin-bottom:15px}.guide-step{display:flex;gap:10px;margin-bottom:12px;align-items:flex-start;font-size:11px}.guide-number{display:grid;place-items:center;width:17px;height:17px;border:1px solid #e0dfeb;border-radius:50%;font-size:8px;flex-shrink:0;color:#a3a0b7}.guide-step strong{font-weight:500;color:#868a9e;display:block;font-size:11px;line-height:1.6}.guide-step p{font-size:10px;color:#aaaebe;margin-top:2px}.workspace-footer{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#a8abba;margin-top:23px;gap:16px}.workspace-footer .row{gap:5px}.workspace-footer svg{width:12px;height:12px}.notice{padding:10px 13px;background:#f0edf9;border:1px solid #e7e0f7;border-radius:8px;font-size:11px;color:#7a6ba9;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:18px}.notice.error{background:#fdf2f2;border-color:#f3dfe3;color:#ad6876}.history-card{margin-top:20px}.history-card .panel-heading{padding-bottom:15px;border-bottom:1px solid var(--line)}.history{max-height:500px;overflow:auto;padding:4px 22px}.message{padding:17px 0;border-bottom:1px solid #f0f1f7}.role{color:var(--accent);font-size:10px;font-weight:600;margin-bottom:7px}.message pre{margin:0;font-family:inherit;font-size:12px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}.history-more{padding:12px;text-align:center}
+    @media(min-width:1600px){:root{--sidebar:250px}.body-grid{grid-template-columns:minmax(0,1fr) 332px;gap:28px}.content{padding:38px 42px}.topbar{padding:0 42px}.source-list{max-height:calc(100vh - 440px)}}
+    @media(max-width:1180px){:root{--sidebar:205px}.brand{padding:0 17px}.brand-name{font-size:13px}.brand-sub{font-size:8px}.brand-mark{width:31px;height:31px}.content{padding:24px}.topbar{padding:0 24px}.body-grid{grid-template-columns:minmax(0,1fr) 272px;gap:18px}.header-caption{display:none}.list-toolbar{align-items:stretch;flex-direction:column}.conversation-search{max-width:none}.stats{gap:9px}.stat{padding:14px 12px}.stat-top{font-size:10px}.source-time{font-size:9px}.source-item{gap:9px;padding:13px 9px}.source-list{max-height:calc(100vh - 460px)}.source-title{font-size:12px}.task-detail{padding:17px}.switches .button{font-size:10px}}
+    @media(max-width:960px){:root{--sidebar:190px}.brand{padding:0 14px;gap:8px}.brand-mark{width:28px;height:28px;border-radius:9px}.brand-sub{font-size:7px;letter-spacing:1.3px}.brand-name{font-size:12px}.body-grid{grid-template-columns:1fr}.source-list{max-height:440px;min-height:240px}.inspector{grid-template-columns:1fr 1fr;align-items:start}.guide{display:none}.list-toolbar{flex-direction:row}.conversation-search{max-width:190px}.task-detail{padding:18px}.workspace-footer{align-items:flex-start}.breadcrumbs{font-size:11px}.local-badge{display:none}}
+    @media(max-width:680px){.sidebar{position:static;width:100%;height:auto;border-right:0;border-bottom:1px solid var(--line)}.brand{height:63px;padding:0 20px}.brand-mark{width:31px;height:31px}.brand-name{font-size:14px}.brand-sub{font-size:8px}.navigation{display:flex;gap:7px;padding:0 16px 12px;border:0}.nav-item{width:auto;flex:1;justify-content:center;padding:8px}.nav-arrow{display:none!important}.project-section{padding:0 16px}.section-label,.project-search{display:none}.project-list{display:flex;gap:6px;overflow:auto;min-height:0;max-height:70px;padding:0 0 12px}.project-item{width:auto;flex-shrink:0;padding:7px 10px;border:1px solid var(--line);margin:0;font-size:11px}.project-item .project-name{max-width:135px}.project-dot{display:none}.sidebar-bottom{padding:0 20px 12px;border:0}.sidebar-bottom summary{font-size:10px}.local-note{display:none}.workspace{margin-left:0}.topbar{height:49px;padding:0 20px}.breadcrumbs{font-size:10px}.connection{font-size:9px}.content{padding:23px 16px}.page-header{margin-bottom:21px}.page-title{gap:9px}h1{font-size:23px}.eyebrow{font-size:8px}.project-icon{width:34px;height:34px;border-radius:10px}.project-path{max-width:calc(100vw - 34px);font-size:10px}.stats{gap:8px;margin-bottom:18px}.stat{padding:12px 11px}.stat-top{font-size:9px}.stat-top svg{width:13px;height:13px}.stat-value{font-size:25px;margin-top:10px}.panel-heading{padding:17px 16px 0}.list-toolbar{padding:15px 16px 12px;flex-direction:column;gap:10px}.tabs{width:max-content}.tab{padding:6px 15px}.conversation-search{max-width:none}.source-count{padding-left:17px;font-size:9px}.source-list{padding:0 7px 8px;max-height:430px;min-height:0}.source-item{padding:14px 10px}.source-title{font-size:13px}.provider-icon{width:32px;height:32px;border-radius:9px}.source-meta{gap:6px;font-size:9px}.source-time{font-size:9px}.panel-footer{padding:10px 16px;font-size:9px}.inspector{grid-template-columns:1fr}.saved-tasks{max-height:160px}.workspace-footer{font-size:9px;line-height:1.9;flex-direction:column;gap:3px;margin-top:20px}.notice{font-size:10px}.history{padding:0 16px}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+    /* Equal, independent columns keep both assistants visible for comparison. */
+    .compare-toolbar{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:18px}.compare-toolbar h2{display:flex;align-items:center;gap:10px;font-size:16px}.compare-toolbar p{font-size:12px;color:var(--sub);margin-top:6px}.compare-toolbar .button{flex-shrink:0}.compare-scroll{width:100%;overflow-x:auto;padding-bottom:3px}.comparison-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;min-width:600px;align-items:start}.vendor-pane{min-width:0;overflow:hidden}.codex-pane{border-top:3px solid #75a58f}.claude-pane{border-top:3px solid #c69c7c}.vendor-heading{display:flex;align-items:center;justify-content:space-between;padding:19px 20px 13px;gap:10px}.vendor-heading h2{display:flex;align-items:center;gap:9px;font-size:16px}.vendor-heading p{font-size:10px;color:var(--muted);margin-top:3px}.vendor-heading .provider-icon{width:37px;height:37px}.pane-search{padding:0 18px 11px}.pane-search .search-field{padding:8px 10px;background:#fafafd}.pane-list{overflow:auto;padding:0 9px 9px;scrollbar-width:thin;scrollbar-color:#dedce7 transparent;display:grid;align-content:start;gap:3px}.pane-list .source-item{padding:9px 10px;gap:9px;min-width:0}.pane-list .source-item:before{top:14px;bottom:14px}.pane-list .source-title{font-size:12px}.pane-list .source-meta{margin-top:2px;gap:5px;font-size:10px}.pane-list .source-time{font-size:9px}.pane-list .empty{font-size:11px;padding:25px 15px}.pane-list .tag{font-size:9px;padding:1px 5px}.pane-content-heading{padding:15px 20px 13px;border-top:1px solid var(--line);background:#fcfcfe;min-height:102px}.pane-content-heading .row>div{min-width:0}.pane-content-heading h3{font-size:13px;margin-top:5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%;line-height:1.8}.pane-content-heading .eyebrow{font-size:9px;letter-spacing:.6px}.pane-content-heading .icon-button{flex-shrink:0}.pane-state{font-size:10px;color:var(--muted);line-height:1.7;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pane-state.error{color:#b96b75}.pane-history{height:450px;overflow:auto;overscroll-behavior:contain;padding:5px 20px 18px;scrollbar-width:thin;scrollbar-color:#e2dfed transparent}.pane-history .message{padding:16px 0;border-bottom:1px solid #eff0f6}.message-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.message-heading .role{margin:0;color:var(--green);font-size:11px}.claude-pane .message-heading .role{color:var(--orange)}.message-heading time{color:#a4a8b6;font-size:9px}.pane-history .message[data-role="user"]{padding:12px 13px;background:#f7f7fb;border:1px solid #eeeff5;border-radius:8px;margin:13px 0}.pane-history .message[data-role="user"] .role{color:var(--sub)}.pane-history .message pre{font-size:12px;line-height:1.95;color:#51596d;tab-size:2}.pane-footer{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;min-height:59px}.pane-footer .button{margin-left:auto;font-size:11px}.pane-footer .text-button{font-size:11px}.workspace-footer{margin-top:21px}.header-caption strong{font-size:12px}
+    @media(min-width:1600px){.comparison-grid{gap:24px}.pane-history{height:520px}}
+    @media(max-width:1180px){.comparison-grid{gap:15px}.vendor-heading{padding:16px 15px 12px}.pane-search{padding:0 14px 10px}.pane-content-heading{padding:14px 15px 12px}.pane-history{padding-left:15px;padding-right:15px}.pane-footer{padding:10px 14px}.vendor-heading h2{font-size:14px}}
+    @media(max-width:960px){.comparison-grid{gap:14px;min-width:570px}.content{padding:24px 20px}.vendor-heading .provider-icon{width:30px;height:30px;border-radius:8px}.vendor-heading h2{font-size:13px}.vendor-heading p{font-size:9px}.pane-list .source-item{padding:9px 7px}.pane-list .source-meta{font-size:9px}.pane-list .source-time{display:none}.pane-history{height:420px}}
+    @media(max-width:680px){.compare-toolbar{gap:10px;align-items:flex-start}.compare-toolbar h2{font-size:14px}.compare-toolbar p{font-size:10px;max-width:245px}.compare-toolbar .button{padding:6px 8px;font-size:10px}.compare-toolbar .button svg{width:12px;height:12px}.comparison-grid{min-width:620px;gap:12px}.content{padding:22px 16px}.pane-history{height:400px}.pane-content-heading{min-height:100px}.pane-footer .button{font-size:10px}.compare-scroll{padding-bottom:10px}.compare-toolbar p:after{content:" 窄屏可横向滑动查看两栏。"}}
+
+    .page-header>.header-caption{align-self:center}.content{padding-top:24px}.page-header{margin-bottom:16px}.page-header .eyebrow{display:none}.page-title h1{font-size:24px}.page-title .project-icon{width:34px;height:34px;border-radius:10px}.compare-toolbar{margin-bottom:14px}.vendor-heading{padding-top:14px;padding-bottom:10px}.pane-list .source-item{padding-top:7px;padding-bottom:7px}.pane-content-heading{min-height:87px;padding-top:11px;padding-bottom:10px}.pane-history:focus-visible{outline:2px solid #c6bced;outline-offset:-3px}
+    @media(min-width:681px){.topbar{height:64px}}
+    @media(max-width:680px){.content{padding-top:20px}.page-title h1{font-size:23px}.pane-content-heading{min-height:87px}}
+    /* Bound every list row, keep navigation visible, and strengthen reading contrast. */
+    :root{--ink:#202b3c;--sub:#4b586c;--muted:#5d687b;--line:#dce2ec;--green:#306b50;--orange:#8d5633}
+    .compare-toolbar-actions{display:flex;align-items:center;gap:9px;flex-shrink:0}
+    .list-navigation{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 19px 10px;color:#526078;font-size:11px;line-height:1.6}
+    .list-navigation .scroll-hint{font-size:10px;color:#5d687b}
+    .comparison-grid{--conversation-slots:8;--conversation-row:60px;--conversation-gap:4px;--conversation-padding:4px}
+    .comparison-grid.lists-expanded{--conversation-slots:15}
+    .pane-list{
+      --visible-rows:min(var(--conversation-slots),var(--conversation-count,2));
+      height:calc(var(--visible-rows)*(var(--conversation-row) + var(--conversation-gap)) - var(--conversation-gap) + var(--conversation-padding));
+      min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;
+      scrollbar-width:auto;scrollbar-color:#9aa8bd #f1f4f8;grid-auto-rows:var(--conversation-row);
+      gap:var(--conversation-gap);padding:0 9px var(--conversation-padding)
+    }
+    .pane-list::-webkit-scrollbar,.pane-history::-webkit-scrollbar{width:9px}
+    .pane-list::-webkit-scrollbar-track,.pane-history::-webkit-scrollbar-track{background:#f1f4f8;border-radius:9px}
+    .pane-list::-webkit-scrollbar-thumb,.pane-history::-webkit-scrollbar-thumb{background:#9aa8bd;border:2px solid #f1f4f8;border-radius:9px}
+    .pane-list .source-item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;overflow:hidden;padding:3px 10px;border-color:#e6eaf1}
+    .pane-list .source-text{display:block;min-width:0;overflow:hidden}
+    .pane-list .source-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;text-overflow:ellipsis;max-height:34px;color:#202b3c;font-size:13px;font-weight:650;line-height:17px;white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+    .pane-list .source-meta{display:flex;flex-wrap:nowrap;min-width:0;max-width:100%;height:16px;overflow:hidden;white-space:nowrap;color:#536078;font-size:10px;line-height:16px;margin-top:2px}
+    .pane-list .source-meta>span{max-width:100%;overflow:hidden;text-overflow:ellipsis;flex-shrink:0}
+    .pane-list .source-meta>span:only-child{flex-shrink:1}
+    .pane-list .source-time{color:#536078;font-size:10px;font-weight:500;line-height:18px;padding-top:0}
+    .pane-list .source-item:hover:not(:disabled){background:#f3f5fa;border-color:#bdc8d8}
+    .pane-list .source-item[aria-pressed="true"]{background:#ebe6fc;border-color:#9d8acb;box-shadow:inset 0 0 0 1px #d2c6ef}
+    .pane-list .source-item[aria-pressed="true"] .source-title{color:#352160}
+    .pane-list .source-item[aria-pressed="true"]:before{background:#6745bb;width:4px;top:12px;bottom:12px}
+    .pane-list .source-item:focus-visible{outline:2px solid #6745bb;outline-offset:-2px}
+    .pane-list:focus-visible{outline:2px solid #6745bb;outline-offset:-2px}
+    .pane-list .empty{font-size:12px;grid-row:auto;align-self:start;color:#536078}
+    .pane-history{scrollbar-width:auto;scrollbar-color:#9aa8bd #f1f4f8}
+    .pane-history .message pre{color:#26354a;font-size:13px;line-height:1.95}
+    .pane-history .message[data-role="user"]{background:#f0f3f8;border-color:#dce3ee}
+    .pane-history .message{border-bottom-color:#dce2ec}
+    .message-heading .role,.claude-pane .message-heading .role{font-size:12px;font-weight:650}
+    .message-heading .role{color:#286247}.claude-pane .message-heading .role{color:#87502c}
+    .pane-history .message[data-role="user"] .role{color:#3d4d65}
+    .message-heading time{color:#59677c;font-size:11px}
+    .pane-content-heading{background:#f5f7fb;border-top-color:#d5dde9;min-height:98px}
+    .pane-content-heading h3{color:#202b3c;font-size:14px;font-weight:650;line-height:20px;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;max-height:40px;overflow-wrap:anywhere}
+
+    .pane-content-heading .eyebrow{color:#526078;font-size:10px;font-weight:600}
+    .pane-state{color:#536078;font-size:11px}.pane-state.error{color:#a73c50}
+    .vendor-heading h2{color:#202b3c}.vendor-heading p{color:#536078;font-size:11px}
+    .count-pill{color:#514267;background:#eeebf7;font-size:11px}
+    .tag{color:#594187;background:#eae3fa}.tag.subtle{color:#4d5d73;background:#e7ecf4}.tag.warm{color:#89502d;background:#f6e9dc}.tag.green{color:#2e654c;background:#e4f0e9}
+    .search-field{border-color:#cbd4e1;color:#59677c}.pane-search .search-field{background:#fff}
+    input::placeholder{color:#66758b}.pane-search input{font-size:13px}
+    .project-item{color:#46566e}.project-item[aria-current="page"]{color:#50348d;background:#ebe6fc}.project-path{color:#56647b}
+    @media(max-width:680px){.compare-toolbar{flex-wrap:wrap}.compare-toolbar-actions{margin-left:auto}.compare-toolbar .button{font-size:11px}.comparison-grid{--conversation-slots:6}.comparison-grid.lists-expanded{--conversation-slots:12}.pane-content-heading{min-height:98px}}
+    /* Keep each conversation's user on the right and assistant on the left. */
+    .pane-history{padding:15px 16px 22px;background:#fbfcff}
+    .pane-history .message{width:fit-content;max-width:94%;min-width:84px;margin:0 auto 17px 0;padding:12px 14px;border:1px solid #dfe5ef;border-radius:14px 14px 14px 4px;background:#fff;box-shadow:0 2px 5px #24354d03;text-align:left}
+    .pane-history .message[data-role="user"]{max-width:86%;margin:0 0 17px auto;padding:12px 14px;border:1px solid #d5caef;border-radius:14px 14px 4px 14px;background:#eee8fb;box-shadow:none}
+    .pane-history .message-heading{justify-content:flex-start;gap:9px;margin-bottom:7px}
+    .pane-history .message[data-role="user"] .message-heading{flex-direction:row-reverse}
+    .pane-history .message-heading .role{font-size:11px;line-height:1.5}
+    .pane-history .message[data-role="user"] .role{color:#533585}
+    .pane-history .message-heading time{font-size:10px;line-height:1.5}
+    .pane-history .message[data-role="user"] .message-heading time{color:#6b587d}
+    .pane-history .message pre{max-width:100%;margin:0;color:#26354a;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+    .pane-history .message[data-role="user"] pre{color:#392950}
+    .tool-card{margin:0 0 12px;border:1px solid #dce3ed;border-radius:9px;background:#fff;color:#425269;font-size:11px}
+    .tool-card+.tool-card{margin-top:-6px}
+    .tool-card summary{display:flex;align-items:center;gap:7px;cursor:pointer;list-style:none;padding:8px 10px;border-radius:8px}
+    .tool-card summary::-webkit-details-marker{display:none}
+    .tool-card summary:before{content:"";width:6px;height:6px;flex:none;border:solid #68788d;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin-right:2px}
+    .tool-card[open] summary:before{transform:rotate(45deg)}
+    .tool-card summary:hover,.tool-card[open] summary{background:#f3f6fa}
+    .tool-card summary:focus-visible{outline:2px solid #8569c0}
+    .tool-card .tool-source{color:var(--green);font-weight:600}
+    .tool-card .tool-source.claude{color:var(--orange)}
+    .tool-card .tool-phase{background:#edf2f8;padding:1px 5px;border-radius:4px;white-space:nowrap}
+    .tool-card .tool-phase.failed{color:#9e3737;background:#ffeded}
+    .tool-card .tool-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#26354a;font-size:12px}
+    .tool-name span{margin-left:7px;color:#56667b;font-weight:400;font-size:11px}
+    .tool-card small{color:#56667b;font-size:10px;white-space:nowrap}
+    .tool-body{border-top:1px solid #e3e8f1;padding:9px 12px;max-height:255px;overflow:auto;overflow-wrap:anywhere}
+    .tool-body pre{font:12px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap;tab-size:2;color:#26354a;margin:5px 0 0}
+    .tool-body pre+strong{display:block;margin-top:10px}
+    @media(max-width:960px){.pane-history{padding-left:12px;padding-right:12px}.pane-history .message{max-width:95%;padding:11px 12px}.pane-history .message[data-role="user"]{max-width:88%;padding:11px 12px}}
+    .folder-picker{display:flex;align-items:center;gap:8px;width:100%;padding:8px 6px;margin-left:-6px;color:#4b586c;font-size:12px;text-align:left}
+    .folder-picker svg{width:16px;height:16px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+    .folder-picker:hover:not(:disabled){background:#f0edfc;color:#594187}
+    #manual-project>summary{font-size:11px;padding:5px 0;color:#5d687b}
+    .project-label{display:block;flex:1;min-width:0}
+    .project-label .project-name{display:block}
+    .project-location{display:block;margin-top:2px;color:#5d687b;font-size:10px;font-weight:400;line-height:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .project-item svg,.project-dot{flex-shrink:0}
+    .unavailable-toggle{align-self:flex-start;margin:0 8px 8px;padding:4px 2px;color:#5d687b;font-size:11px;text-align:left;flex-shrink:0}
+    .unavailable-toggle:hover{color:#594187;text-decoration:underline}
+    .unavailable-toggle[hidden]{display:none}
+    .migration-panel{margin:0 0 16px;padding:10px 14px;border:1px solid #dce2ec;border-radius:10px;background:#fff;color:#4b586c;font-size:12px}
+    .migration-panel summary{cursor:pointer;color:#4e3c78;font-weight:600;outline-offset:4px}
+    .migration-body{padding-top:10px}.migration-body p{margin:4px 0 9px;overflow-wrap:anywhere}
+    .migration-body label{display:block;margin:10px 0 5px;font-size:11px;font-weight:600}
+    .migration-body input{width:100%;padding:8px 10px;border:1px solid #dce2ec;border-radius:7px;font-size:12px}
+    .migration-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.migration-actions .button{font-size:11px;padding:6px 10px}
+    .migration-preview{white-space:pre-wrap;margin-top:10px;line-height:1.7;color:#37465b}
+    .previous-location{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #eef0f5}
+    .previous-location span{min-width:0;overflow-wrap:anywhere}.previous-location button{font-size:11px;flex-shrink:0;color:#645087}
+    .pane-content-heading{min-height:147px}
+    .history-context{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:7px;min-height:20px}
+    .history-context .tag{font-size:10px}.history-context .readable{color:#286247;background:#eaf4ee}
+    .directory-details{width:100%;font-size:10px;line-height:1.7;color:#536078}.directory-details summary{cursor:pointer}
+    .directory-details p{margin:5px 0;overflow-wrap:anywhere}.directory-details strong{font-weight:600}
+    .pane-footer{flex-wrap:wrap}.pane-footer .continue-button{margin-left:0;font-size:11px}
+    .continuation-result{width:100%;padding:10px;border:1px solid #dce2ec;border-radius:8px;background:#f5f7fb;font-size:11px;color:#3e4c61}
+    .continuation-result p{margin:0 0 7px;overflow-wrap:anywhere}.continuation-result code{display:block;white-space:pre-wrap;overflow-wrap:anywhere;color:#352160;max-height:100px;overflow:auto}
+    .continuation-result button{font-size:11px;margin-top:7px;color:#594187}
+    .message-references{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}.message-references button{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:3px 6px;border:1px solid #d8cfee;color:#594187;font-size:10px;background:#f8f5ff}
+    .reference-state{display:block;width:100%;font-size:10px;color:#5d687b;overflow-wrap:anywhere}
+    .recovery-banner{margin:0 0 14px;padding:13px 15px;border:1px solid #e8cfa3;border-radius:10px;background:#fff9ed;color:#715025}
+    .recovery-banner[data-kind="suggestion"]{background:#f3efff;border-color:#d8cbef;color:#503879}
+    .recovery-banner strong{font-size:13px}.recovery-banner p{margin:5px 0 9px;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+    .recovery-banner .button{background:#fff;font-size:12px;padding:6px 11px;border-color:#dac9aa}
+    #relocation-dialog{width:min(620px,calc(100vw - 32px));max-height:86vh;overflow:auto;border:1px solid #d9dfeb;border-radius:15px;padding:23px;color:#26354a;box-shadow:0 20px 80px #20263735}
+    #relocation-dialog::backdrop{background:#25314b65}
+    #relocation-dialog h2{font-size:18px;margin:0 0 7px}#relocation-dialog p{font-size:12px;line-height:1.8;overflow-wrap:anywhere}
+    #relocation-dialog label{display:block;font-size:12px;font-weight:600;margin:15px 0 6px}
+    #relocation-dialog input,.migration-body select{width:100%;padding:9px;border:1px solid #d9dfeb;border-radius:8px;color:#26354a;background:#fff;font-size:12px}
+    .relocation-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.relocation-actions .button{font-size:12px;padding:7px 10px}
+    #relocation-preview{white-space:pre-wrap;font-size:12px;line-height:1.8;margin-top:13px;color:#43516a}
+    .project-item[data-unavailable="true"]{color:#85612f;background:#fffaf1}
+    #desktop-state[data-error="true"]{color:#a53737}
+    #unlink-dialog{width:min(460px,calc(100vw - 32px));padding:24px;border:1px solid #e9dce2;border-radius:14px;color:var(--ink);box-shadow:0 16px 48px #261b3333}
+    #unlink-dialog::backdrop{background:#26223566}
+    #unlink-dialog h2{font-size:17px;margin-bottom:10px}
+    #unlink-dialog p{font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+    #unlink-description{margin-top:6px;color:var(--sub)}
+    #unlink-feedback{margin-top:10px;color:#973d4e}
+    .unlink-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:18px}
+    .task-detail-heading{flex-wrap:wrap;gap:8px;margin-bottom:4px}
+    .button.unlink-tag{min-height:44px;padding:9px 16px;border-radius:999px;border-color:#ddacb7;background:#fff3f5;color:#8a3042;font-size:14px;font-weight:650;white-space:nowrap}
+    .button.unlink-tag:not(:disabled):hover{border-color:#bb697a;background:#ffe5ea}
+    #unlink-confirm{background:#973d4e;color:white;border-color:#973d4e}
+    .command-bar{--command-gutter:clamp(16px,2.4vw,42px);position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 5px 14px #27334d0c}
+    .command-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px var(--command-gutter)}
+    .command-actions .handoff-command{min-width:0;min-height:46px;display:grid;justify-items:start;gap:1px;padding:6px 12px;text-align:left;line-height:1.4}
+    .handoff-command strong{font-size:13px;font-weight:650;white-space:nowrap}
+    .handoff-command .command-source{display:block;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:var(--sub)}
+    .handoff-command.primary .command-source{color:#fff}
+    #open-tasks{min-width:154px;min-height:48px;padding:7px 14px;border-color:#cdbdf8;background:#eee7ff;color:#44257c;font-size:15px;font-weight:700;white-space:nowrap}
+    #open-tasks:hover{border-color:#ac92ee;background:#e6d9ff}
+    #open-tasks svg{width:17px;height:17px}
+    #task-count{min-width:23px;padding:1px 6px;color:#fff;background:#6144ab;font-size:12px;font-variant-numeric:tabular-nums}
+    .command-feedback{display:none;padding-inline:var(--command-gutter)}
+    .command-feedback:has(.command-feedback-body > :not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:6px;padding-bottom:9px}
+    .command-feedback-body{display:grid;gap:6px;min-width:0}
+    #dismiss-feedback{width:32px;height:32px}
+    .command-feedback:not(:has(#notice:not([hidden]),#activation:not([hidden]))) #dismiss-feedback{display:none}
+    .command-feedback .notice,#tasks-notice{margin:0;max-height:18dvh;overflow:auto;color:#53477d}
+    .command-feedback .notice.error,#tasks-notice.error{color:#96394b}
+    .command-feedback .activation{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;margin:0;padding:6px 10px}
+    .activation-context{display:flex;align-items:baseline;gap:4px 10px;min-width:0}
+    .activation-context code{min-width:0;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .activation .button{white-space:nowrap}
+    .command-feedback #retry{justify-self:start}
+    #shared-tasks-dialog{position:fixed;inset:0 0 0 auto;margin:0;width:min(450px,100%);height:100%;height:100dvh;max-width:none;max-height:none;padding:0;border:0;border-left:1px solid var(--line);color:var(--ink);background:var(--surface);box-shadow:-12px 0 32px #17254226}
+    #shared-tasks-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+    #shared-tasks-dialog::backdrop{background:#24324d66}
+    body:has(#shared-tasks-dialog[open]){overflow:hidden}
+    .tasks-drawer-heading{padding:12px 18px;border-bottom:1px solid var(--line)}
+    .tasks-drawer-heading h2{margin:0;font-size:17px}
+    .tasks-drawer-heading .icon-button{width:36px;height:36px}
+    .tasks-drawer-body{overflow:auto;overscroll-behavior:contain;padding:12px 0}
+    #tasks-notice{margin:0 14px 10px}
+    .tasks-drawer-body .saved-tasks{max-height:min(40dvh,375px);padding:0 10px 10px}
+    .tasks-drawer-body .task{min-height:47px;padding:8px 10px}
+    .tasks-drawer-body .task-title{font-size:13px}
+    .tasks-drawer-body .task-sub{font-size:11px}
+    .tasks-drawer-body .task-state{display:block;font-size:12px;line-height:1.5;margin:8px 0;overflow-wrap:anywhere}
+    .tasks-drawer-body .task-state:before{display:none}
+    .task-detail-heading h3{flex:1 1 160px;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+    .tasks-drawer-body #task-project{font-size:11px;color:var(--sub)}
+    .tasks-drawer-body .switches{margin-top:12px}
+    .tasks-drawer-body .switches .button{min-height:40px;font-size:12px}
+    .tasks-drawer-body .task-actions{flex-wrap:wrap;gap:6px 12px}
+    .tasks-drawer-body .task-actions .text-button{font-size:12px;min-height:32px}
+    @media(max-width:680px){
+      .command-actions{gap:6px;padding:8px var(--command-gutter)}
+      .command-actions .handoff-command{padding-inline:7px}
+      .handoff-command strong{font-size:12px}
+      .handoff-command .command-source{font-size:10px}
+      #open-tasks{min-width:0;padding-inline:7px;gap:4px;font-size:13px}
+      #open-tasks svg{display:none}
+      .activation-context{display:grid;gap:1px}
+      #shared-tasks-dialog{border-left:0}
+    }
+    .project-heading{gap:8px;margin-bottom:8px}
+    .project-heading .section-count{margin-left:4px}
+    .project-filter-actions{display:flex;flex-wrap:wrap;gap:4px 8px;padding:0 6px}
+    .project-list-control{font-size:11px;font-weight:600;color:#594187;padding:4px 6px}
+    .project-list-control:hover,.project-list-control[aria-pressed="true"]{background:#f0ebfb}
+    .project-row{display:flex;align-items:center;gap:4px;margin-bottom:3px}
+    .project-row .project-item{flex:1;min-width:0;margin:0}
+    .project-list-control.project-action{flex:none}
+    .project-action[data-removing="true"]{color:#8a3042}
+    .project-action[data-removing="true"]:hover{background:#fff0f3}
+    #project-list-status{margin:4px 6px 8px;color:var(--sub);font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+    #project-list-status[data-error="true"]{color:#96394b}
+    @media(max-width:680px){
+      .project-section .project-heading{display:flex;padding-inline:4px;margin-bottom:6px}
+      .project-section:has(.project-list[data-editing="true"]) .project-search{display:flex}
+      .project-row{flex:none;margin:0}
+      .project-row .project-item{flex:none}
+      .project-list[data-editing="true"]{display:block;max-height:min(240px,36dvh)}
+      .project-list[data-editing="true"] .project-row{margin-bottom:4px}
+      .project-list[data-editing="true"] .project-item{flex:1}
+      .project-list[data-editing="true"] .project-name{max-width:none}
+    }
+    .shared-overview{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;padding:12px 14px;border:1px solid #dfd4f6;border-radius:10px;background:#f5f0fd}
+    .shared-overview h3{font-size:14px;color:#432979}
+    .shared-overview p{margin-top:2px;font-size:12px;color:#5a4c71}
+    .shared-overview-actions{display:flex;flex-wrap:wrap;gap:6px}
+    .shared-overview-actions button{min-height:34px;color:#50348d;border-color:#dacdf3}
+    #shared-only[aria-pressed="true"]{background:#e4d9fa;border-color:#bba3ed}
+    .source-meta .shared-badge,.shared-connection .shared-badge{background:#eae0fb;color:#4e3088;font-weight:650}
+    .source-meta .unpaired-badge{background:#f1edf5;color:#5f526d}
+    .shared-connection{display:flex;align-items:center;gap:6px;min-width:0;margin-top:8px;font-size:11px;color:#4e3088}
+    .shared-connection .tag,.shared-connection .text-button{flex:none}
+    .shared-connection-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .shared-connection .text-button{margin-left:auto;padding:3px 2px;color:#50348d}
+  </style>
+</head>
+<body>
+  <aside class="sidebar" aria-label="项目导航">
+    <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14m-4-4 4 4-4 4M19 16H5m4-4-4 4 4 4"/></svg></div><div><div class="brand-name">AI 应用总控台</div><div class="brand-sub">LOCAL WORKSPACE</div></div></div>
+    <nav class="navigation" aria-label="工作空间"><button id="scope-project" class="nav-item active" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>项目工作台<svg class="nav-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button id="recent" class="nav-item" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/></svg>最近会话</button></nav>
+    <div class="project-section">
+      <div class="section-label project-heading">
+        <span>我的项目 <span id="project-count" class="section-count">—</span></span>
+        <button id="manage-projects" class="project-list-control" type="button" aria-pressed="false" aria-controls="project-list">整理</button>
+      </div>
+      <div class="search-field project-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="project-search" type="search" placeholder="查找项目…" aria-label="搜索项目" autocomplete="off"></div>
+      <div class="project-filter-actions">
+        <button id="toggle-unavailable" class="unavailable-toggle" type="button" aria-pressed="false" hidden>显示失效目录</button>
+        <button id="toggle-removed" class="project-list-control" type="button" aria-pressed="false" aria-controls="project-list" hidden></button>
+      </div>
+      <p id="project-list-status" role="status" hidden></p>
+      <div id="project-list" class="project-list" aria-label="项目文件夹"><div class="project-empty">正在读取项目…</div></div>
+    </div>
+    <div class="sidebar-bottom"><button id="choose-folder" class="folder-picker" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span id="choose-folder-label">打开其他文件夹</span></button><details id="manual-project"><summary>手动输入路径</summary><form id="project-form" class="manual-form"><label for="project">项目文件夹路径</label><input id="project" list="known-projects" placeholder="输入文件夹的绝对路径" autocomplete="off" spellcheck="false" required><datalist id="known-projects"></datalist><button id="find" class="button" type="submit">查找会话</button></form></details><div class="local-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6zM9 12l2 2 4-4"/></svg>会话记录保存在本机</div></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><div class="row breadcrumbs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg><span>工作空间</span><span class="divider">/</span><strong id="breadcrumb-project">项目工作台</strong></div><div class="row topbar-right"><span id="connection" class="connection" role="status">连接中</span><span class="local-badge">LOCAL</span></div></header>
+    <section id="command-bar" class="command-bar" aria-label="会话操作">
+      <div class="command-actions">
+        <button id="handoff-codex" class="button primary handoff-command" type="button" aria-labelledby="send-to-claude-label" aria-describedby="command-source-codex" disabled>
+          <strong id="send-to-claude-label">同步到 Claude</strong>
+          <span id="command-source-codex" class="command-source">选择 Codex 对话</span>
+        </button>
+        <button id="handoff-claude" class="button handoff-command" type="button" aria-labelledby="send-to-codex-label" aria-describedby="command-source-claude" disabled>
+          <strong id="send-to-codex-label">同步到 Codex</strong>
+          <span id="command-source-claude" class="command-source">选择 Claude 对话</span>
+        </button>
+        <button id="open-tasks" class="button" type="button" aria-haspopup="dialog" aria-controls="shared-tasks-dialog" title="查看所有项目的共享任务">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 7h18v14H3zM3 12h18"/></svg>
+          共享任务 <span id="task-count" class="count-pill" hidden></span>
+        </button>
+      </div>
+      <div class="command-feedback">
+        <div class="command-feedback-body">
+          <div id="notice" class="notice" role="status" hidden></div>
+          <div id="activation" class="activation" hidden>
+            <div class="activation-context"><strong id="activation-title"></strong><code id="resume-command"></code></div>
+            <button id="copy-command" class="button" type="button">复制继续命令</button>
+          </div>
+          <button id="retry" class="button" type="button" hidden>重连并查看同步结果</button>
+        </div>
+        <button id="dismiss-feedback" class="icon-button" type="button" aria-label="收起操作提示" title="收起操作提示">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </section>
+    <main class="content">
+      <div class="page-header"><div><div class="eyebrow" id="page-eyebrow">PROJECT WORKSPACE</div><div class="page-title"><div class="project-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10H3z"/></svg></div><h1 id="workspace-title">项目工作台</h1></div><p id="project-path" class="project-path"></p></div><div class="header-caption"><strong>Codex ↔ Claude</strong><br>左侧 Codex · 右侧 Claude</div></div>
+      <section id="project-recovery" class="recovery-banner" role="status" hidden><strong id="recovery-title"></strong><p id="recovery-description"></p><button id="recovery-action" class="button" type="button">重新定位项目</button></section>
+      <details id="project-migration" class="migration-panel" hidden><summary id="migration-summary">项目目录关联</summary><div class="migration-body"><p>当前目录：<strong id="migration-current"></strong></p><button id="change-project-location" class="button" type="button">更改项目位置</button><div id="previous-locations"></div><form id="migration-form"><label for="previous-project">从失效项目中选择旧项目</label><select id="previous-project"><option value="">手动填写旧目录</option></select><label for="previous-path">关联旧项目目录</label><input id="previous-path" list="previous-path-options" placeholder="输入旧目录的绝对路径，允许目录已不存在" autocomplete="off" spellcheck="false" required><datalist id="previous-path-options"></datalist><div class="migration-actions"><button id="preview-migration" class="button" type="submit">检查关联</button><button id="save-migration" class="button" type="button" disabled>保存关联</button></div></form><div id="migration-preview" class="migration-preview" role="status"></div></div></details>
+      <div id="comparison" class="compare-toolbar" tabindex="-1"><div><h2>会话对照 <span id="comparison-count" class="tag subtle">正在读取</span></h2></div><div class="compare-toolbar-actions"><button id="toggle-lists" class="button" type="button" aria-expanded="false" aria-controls="list-codex list-claude">展开列表</button><button id="reload-sources" class="button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8a8 8 0 1 0 0 8M20 3v5h-5"/></svg>刷新会话</button></div></div>
+      <section class="shared-overview" aria-labelledby="shared-overview-title">
+        <div>
+          <h3 id="shared-overview-title">本项目共享会话</h3>
+          <p id="shared-overview-status" role="status">正在读取共享会话…</p>
+        </div>
+        <div class="shared-overview-actions">
+          <button id="open-project-shares" class="button" type="button" aria-haspopup="dialog" aria-controls="shared-tasks-dialog" disabled>查看共享任务</button>
+          <button id="shared-only" class="button" type="button" aria-pressed="false" aria-controls="list-codex list-claude" disabled>仅看共享</button>
+        </div>
+      </section>
+      <div class="compare-scroll"><div class="comparison-grid">
+        <section class="panel vendor-pane codex-pane" aria-labelledby="codex-heading">
+          <header class="vendor-heading"><div class="row"><span class="provider-icon codex" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 6-5 6 5 6M16 6l5 6-5 6M14 4l-4 16"/></svg></span><div><h2 id="codex-heading">Codex <span id="pane-count-codex" class="count-pill">—</span></h2><p>左侧 · Codex 会话</p></div></div></header>
+          <div class="pane-search"><div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="search-codex" type="search" placeholder="搜索 Codex 对话…" aria-label="搜索 Codex 对话" autocomplete="off"></div></div>
+          <div class="list-navigation"><span id="list-range-codex">正在读取…</span><span id="list-hint-codex" class="scroll-hint">标题最多显示两行</span></div>
+          <div id="list-codex" class="pane-list" role="group" tabindex="0" aria-label="Codex 对话列表"><div class="skeleton"></div></div>
+          <div class="pane-content-heading"><div class="row space"><div><span class="eyebrow">对话内容</span><h3 id="history-title-codex">选择一条 Codex 对话</h3></div><button id="refresh-history-codex" class="icon-button" type="button" aria-label="刷新 Codex 内容" title="刷新 Codex 内容" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8a8 8 0 1 0 0 8M20 3v5h-5"/></svg></button></div><p id="history-state-codex" class="pane-state" role="status">选中后在这里查看完整对话</p></div>
+          <div id="history-codex" class="pane-history" tabindex="0" aria-label="Codex 对话内容"><div class="empty">选择左侧的 Codex 对话。</div></div>
+          <footer class="pane-footer"><button id="more-codex" class="text-button" type="button" hidden>加载更多</button></footer>
+        </section>
+        <section class="panel vendor-pane claude-pane" aria-labelledby="claude-heading">
+          <header class="vendor-heading"><div class="row"><span class="provider-icon claude" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M5.6 18.4 18.4 5.6"/></svg></span><div><h2 id="claude-heading">Claude Code <span id="pane-count-claude" class="count-pill">—</span></h2><p>右侧 · Claude 会话</p></div></div></header>
+          <div class="pane-search"><div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="search-claude" type="search" placeholder="搜索 Claude 对话…" aria-label="搜索 Claude 对话" autocomplete="off"></div></div>
+          <div class="list-navigation"><span id="list-range-claude">正在读取…</span><span id="list-hint-claude" class="scroll-hint">标题最多显示两行</span></div>
+          <div id="list-claude" class="pane-list" role="group" tabindex="0" aria-label="Claude 对话列表"><div class="skeleton"></div></div>
+          <div class="pane-content-heading"><div class="row space"><div><span class="eyebrow">对话内容</span><h3 id="history-title-claude">选择一条 Claude 对话</h3></div><button id="refresh-history-claude" class="icon-button" type="button" aria-label="刷新 Claude 内容" title="刷新 Claude 内容" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8a8 8 0 1 0 0 8M20 3v5h-5"/></svg></button></div><p id="history-state-claude" class="pane-state" role="status">选中后在这里查看完整对话</p></div>
+          <div id="history-claude" class="pane-history" tabindex="0" aria-label="Claude 对话内容"><div class="empty">选择右侧的 Claude 对话。</div></div>
+          <footer class="pane-footer"><button id="more-claude" class="text-button" type="button" hidden>加载更多</button></footer>
+        </section>
+      </div></div>
+
+      <footer class="workspace-footer"><span class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6z"/></svg>本地会话桥接 · 历史转换保留原记录</span></footer>
+    </main>
+  </div>
+  <dialog id="relocation-dialog" aria-labelledby="relocation-title"><h2 id="relocation-title">重新定位项目</h2><p id="relocation-project"></p><p>旧位置：<strong id="relocation-old"></strong></p><p>选择项目现在所在的文件夹。此操作只更新总控台的目录关联，不移动磁盘文件，也不改写原始对话。</p><form id="relocation-form"><label for="relocation-new">项目新位置</label><input id="relocation-new" placeholder="选择新文件夹，或直接输入新位置的绝对路径" autocomplete="off" spellcheck="false" required><div class="relocation-actions"><button id="relocation-pick" class="button" type="button">在访达中选择</button><button id="relocation-check" class="button" type="submit">预览恢复的对话</button><button id="relocation-save" class="button primary" type="button" disabled>确认新位置</button><button id="relocation-cancel" class="button" type="button">取消</button></div></form><div id="relocation-preview" role="status"></div></dialog>
+  <dialog id="shared-tasks-dialog" aria-labelledby="shared-tasks-title">
+    <header class="row space tasks-drawer-heading">
+      <h2 id="shared-tasks-title">共享任务</h2>
+      <div class="row">
+        <button id="refresh" class="icon-button" type="button" aria-label="刷新任务" title="刷新任务">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8a8 8 0 1 0 0 8M20 3v5h-5"/></svg>
+        </button>
+        <button id="close-tasks" class="icon-button" type="button" aria-label="关闭共享任务" title="关闭共享任务" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="tasks-drawer-body">
+      <div id="tasks-notice" class="notice" role="status" hidden></div>
+      <div id="tasks" class="saved-tasks" role="group" aria-label="共享任务列表"><div class="empty">正在读取共享任务…</div></div>
+      <div id="detail" class="task-detail" hidden>
+        <div class="row space task-detail-heading">
+          <h3 id="task-title"></h3>
+          <button id="unlink-task" class="button unlink-tag" type="button" aria-haspopup="dialog">解除共享</button>
+        </div>
+        <div id="task-project" class="task-path"></div>
+        <p id="sync-state" class="task-state" role="status"></p>
+        <p id="desktop-state" class="task-state" role="status" hidden></p>
+        <div class="switches">
+          <button id="to-codex" type="button" class="button">同步到 Codex</button>
+          <button id="to-claude" type="button" class="button primary">同步到 Claude</button>
+        </div>
+        <div class="task-actions">
+          <button id="show-history" class="text-button" type="button">查看两端对话</button>
+          <button id="open-codex-desktop" class="text-button" type="button" hidden>在 Codex 打开</button>
+          <button id="open-desktop" class="text-button" type="button" hidden>在 Claude Desktop 打开</button>
+          <button id="sync-latest" class="text-button" type="button" hidden>查看接续命令</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="unlink-dialog" aria-labelledby="unlink-title" aria-describedby="unlink-description">
+    <h2 id="unlink-title">解除共享</h2>
+    <p id="unlink-task-name"></p>
+    <p id="unlink-description">该任务会从共享列表移除。Codex 和 Claude 的原生会话及已有消息会完整保留。</p>
+    <p id="unlink-feedback" role="status" hidden></p>
+    <div class="unlink-actions">
+      <button id="unlink-cancel" class="button" type="button" autofocus>取消</button>
+      <button id="unlink-confirm" class="button" type="button">解除共享</button>
+    </div>
+  </dialog>
+  <script type="module" nonce="__UI_NONCE__">
+    const browserToken = "__BROWSER_TOKEN__";
+    const defaultProject = __DEFAULT_PROJECT__;
+    const $ = id => document.getElementById(id);
+    const tasksDialog = $('shared-tasks-dialog');
+    const names = {codex:'Codex', claude:'Claude'};
+    const otherVendor = {codex:'claude', claude:'codex'};
+    const knownChoices = new Map();
+    const openedFolders = new Set();
+    let managingProjects=false,showRemovedProjects=false;
+    let projectContext=null,migrationPreview=null,migrationEpoch=0,lastHighlightedProject=null;
+    let relocationProject=null,relocationPreview=null,lastLocationCheck=0;
+    const glyphs = {folder:'M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10H3z',message:'M4 4h16v12H9l-5 4z',task:'M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 7h18v14H3zM3 12h18',codex:'m8 6-5 6 5 6M16 6l5 6-5 6M14 4l-4 16',claude:'M12 3v18M3 12h18M5.6 5.6l12.8 12.8M5.6 18.4 18.4 5.6'};
+    let sources=[],tasks=[],selected=null,busy=false,lastOperation=null,sourceScope='project';
+    let claudeDesktopOnly=false;
+    let sharedOnly=false,drawerOnlyScoped=false;
+    function element(tag,text,className){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(className)node.className=className;return node;}
+    function icon(name){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',glyphs[name]||glyphs.message);svg.append(path);return svg;}
+    function emptyState(container,title,description){const node=element('div',undefined,'empty');const symbol=element('div',undefined,'empty-symbol');symbol.append(icon('message'));node.append(symbol,element('strong',title),element('p',description));container.replaceChildren(node);}
+    function updateNotice(node,text,error=false){
+      node.textContent=text;node.classList.toggle('error',error);node.hidden=!text;
+    }
+    function notice(text,error=false){
+      updateNotice($('notice'),text,error);
+      if(tasksDialog.open)updateNotice($('tasks-notice'),text,error);
+    }
+    async function api(path,body){const response=await fetch(path,{method:body===undefined?'GET':'POST',headers:{'Authorization':'Bearer '+browserToken,'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),cache:'no-store'});let value;try{value=await response.json();}catch{throw new Error('服务响应异常，请刷新页面重试。');}if(!response.ok){if(response.status===401)throw new Error('页面连接已过期，请刷新页面重新连接。');throw Object.assign(new Error(value.error?.message||'请求失败'),{code:value.error?.code});}return value;}
+    function setBusy(value){
+      busy=value;
+      for(const id of ['project','find','choose-folder','manage-projects','toggle-removed','toggle-unavailable','recent','scope-project','reload-sources','refresh','show-history','previous-path','previous-project','preview-migration','change-project-location','recovery-action','relocation-new','relocation-pick','relocation-check','relocation-cancel'])$(id).disabled=value;
+      $('save-migration').disabled=value||!migrationPreview;
+      $('relocation-save').disabled=value||!relocationPreview;
+      document.querySelectorAll('#tasks button,#list-codex button,#list-claude button').forEach(button=>button.disabled=value);
+      document.querySelectorAll('#project-list button').forEach(button=>button.disabled=value);
+      const unavailable=sourceScope==='project'&&projectContext&&!projectContext.available;
+      for(const target of paneVendors)$('to-'+target).disabled=value||unavailable||!selected?.endpoints?.[otherVendor[target]]||Boolean(selected?.live?.enabled);
+      $('retry').disabled=value;
+      $('dismiss-feedback').disabled=value;
+      $('unlink-task').disabled=value||!selected;
+      $('unlink-cancel').disabled=value;
+      $('unlink-confirm').disabled=value;
+      $('open-desktop').disabled=value;
+      $('open-codex-desktop').disabled=value;
+      const hasShared=Boolean(sharedTasksInScope().length);
+      $('open-project-shares').disabled=value||!hasShared;
+      $('shared-only').disabled=value||(!hasShared&&!sharedOnly);
+      document.querySelectorAll('.shared-connection button').forEach(button=>button.disabled=value);
+      for(const vendor of paneVendors){
+        const state=panes[vendor];
+        $('search-'+vendor).disabled=value;
+        $('refresh-history-'+vendor).disabled=value||state.loading||state.index===null;
+        $('more-'+vendor).disabled=value||state.loading;
+        const source=sources[state.index];
+        const handoff=$('handoff-'+vendor);
+        const title=sourceTitle(source);
+        handoff.disabled=value||!source||source.original_directory_exists===false||source.current_directory_exists===false;
+        handoff.title=source?.current_directory_exists===false?'当前项目目录不可用，请先重新定位。':
+          source?.original_directory_exists===false?'原目录已失效，请先在当前目录创建历史分支。':
+          title;
+        $('command-source-'+vendor).textContent=title?names[vendor]+' · '+title:'选择 '+names[vendor]+' 对话';
+        $('continue-'+vendor).disabled=value||state.index===null||state.resuming||!sources[state.index]?.current_project_path||sources[state.index]?.current_directory_exists===false;
+      }
+    }
+    const paneVendors=['codex','claude'];
+    const panes={codex:{index:null,request:0,resumeRequest:0,loading:false,next:null,hash:null,loaded:0},claude:{index:null,request:0,resumeRequest:0,loading:false,next:null,hash:null,loaded:0}};
+    for(const vendor of paneVendors){
+      const context=element('div',undefined,'history-context');context.id='directory-'+vendor;$('history-state-'+vendor).after(context);
+      const pair=element('div',undefined,'shared-connection');pair.id='shared-'+vendor;pair.hidden=true;
+      const pairName=element('span',undefined,'shared-connection-title');pairName.id='shared-name-'+vendor;
+      const action=element('button','查看配对','text-button');action.type='button';
+      action.setAttribute('aria-label','查看与 '+names[otherVendor[vendor]]+' 配对的两端对话');
+      action.addEventListener('click',()=>{
+        const task=taskForSource(sources[panes[vendor].index]);
+        if(!busy&&isPairedTask(task))chooseTask(task);
+      });
+      pair.append(element('span','共享配对','tag shared-badge'),pairName,action);context.after(pair);
+      const continuation=element('button','在当前目录继续','button continue-button');continuation.type='button';continuation.id='continue-'+vendor;continuation.disabled=true;
+      continuation.title='准备在当前目录创建历史分支的命令';$('more-'+vendor).after(continuation);
+      const result=element('div',undefined,'continuation-result');result.id='continuation-'+vendor;result.hidden=true;continuation.after(result);
+    }
+
+    function renderMigration(value){
+      projectContext=value.project_context||null;migrationPreview=null;$('migration-preview').textContent='';$('save-migration').disabled=true;
+      $('project-migration').hidden=sourceScope!=='project'||!projectContext||!projectContext.available;
+      $('project-recovery').hidden=true;
+      if(!projectContext)return;
+      $('migration-current').textContent=projectContext.current_path;
+      const previous=projectContext.previous_paths||[];const candidates=value.migration_candidates||[];
+      const missing=(value.missing_projects||[]).filter(entry=>entry.id!==projectContext.id);
+      $('previous-project').replaceChildren(element('option','手动填写旧目录'));$('previous-project').firstChild.value='';
+      for(const entry of missing){const option=element('option',entry.name+' — '+entry.current_path);option.value=entry.current_path;$('previous-project').append(option);}
+      const empty=!(value.sessions||[]).length;
+      if(!projectContext.available||candidates.length||(empty&&missing.length)){
+        const recovery=$('project-recovery');recovery.hidden=sourceScope!=='project';recovery.dataset.kind=projectContext.available?'suggestion':'missing';
+        $('recovery-title').textContent=!projectContext.available?'项目目录已失效，历史仍可查看':candidates.length?'发现可能属于当前项目的旧目录':'当前目录尚未找到历史对话';
+        $('recovery-description').textContent=!projectContext.available?'项目可能已移动、改名或暂时不可用。选择新的位置，预览两端对话后即可更新总控台关联。':candidates.length?'相同名称仅用于提示。请核对旧项目和会话预览，确认后再关联。':'如果这个项目移动过，可以从已有失效项目中选择旧项目，找回迁移前的对话。';
+        $('recovery-action').textContent=projectContext.available?'关联历史项目':'重新定位项目';
+      }
+      $('migration-summary').textContent=previous.length?'项目目录关联 · 已关联 '+previous.length+' 个历史目录':candidates.length?'项目目录关联 · 发现历史目录待确认':'项目目录关联';
+      $('previous-locations').replaceChildren();
+      for(const path of previous){
+        const row=element('div',undefined,'previous-location');row.append(element('span',path));
+        const remove=element('button','解除关联');remove.type='button';remove.addEventListener('click',async()=>{if(busy)return;const current=projectContext.current_path;setBusy(true);try{await api('/v1/projects/unlink',{current_path:current,previous_path:path});setBusy(false);await loadSources('project');}catch(error){notice(error.message,true);}finally{setBusy(false);}});row.append(remove);$('previous-locations').append(row);
+      }
+      $('previous-path-options').replaceChildren(...candidates.map(path=>{const option=element('option');option.value=path;return option;}));
+      $('previous-path').value=candidates.length===1?candidates[0]:'';
+      $('previous-project').value=$('previous-path').value;
+    }
+
+    function openRelocation(project){
+      if(busy||!project)return;
+      relocationProject={...project};relocationPreview=null;$('relocation-title').textContent=project.available?'更改项目位置':'重新定位项目';
+      $('relocation-project').textContent='项目：'+project.name;
+      $('relocation-old').textContent=project.current_path;
+      $('relocation-new').value='';$('relocation-preview').textContent='先选择新位置，再预览将恢复的 Codex 和 Claude 对话。';
+      $('relocation-save').disabled=true;$('relocation-dialog').showModal();
+    }
+    function clearRelocationPreview(){relocationPreview=null;$('relocation-save').disabled=true;$('relocation-preview').textContent='';}
+    async function previewRelocation(){
+      if(busy||!relocationProject)return;
+      const request={current_path:$('relocation-new').value.trim(),previous_path:relocationProject.current_path};
+      if(!request.current_path){$('relocation-new').reportValidity();return;}
+      setBusy(true);relocationPreview=null;$('relocation-preview').textContent='正在检查目录并查找历史对话…';
+      try{const result=await api('/v1/projects/relocations',request);relocationPreview=request;
+        $('relocation-preview').textContent='恢复后：Codex '+result.session_counts.codex+' 条，Claude '+result.session_counts.claude+' 条。\n新位置：'+result.current_path+'\n保留的历史位置：\n'+result.retained_paths.join('\n')+'\n\n'+result.examples.map(item=>names[item.source]+' · '+item.title).join('\n')+'\n\n确认只更新总控台关联，不移动项目文件。';
+      }catch(error){$('relocation-preview').textContent=error.message;}finally{setBusy(false);}
+    }
+    async function checkProjectLocation(){
+      if(busy||sourceScope!=='project'||!projectContext||document.hidden||$('relocation-dialog').open||Date.now()-lastLocationCheck<3000)return;
+      if(['project','previous-path'].includes(document.activeElement?.id))return;
+      lastLocationCheck=Date.now();const epoch=migrationEpoch,path=projectContext.current_path;
+      try{const result=await api('/v1/projects/status?'+new URLSearchParams({project:path}));
+        if(epoch!==migrationEpoch||busy||$('relocation-dialog').open)return;
+        if(result.project&&(result.project.current_path!==path||result.project.available!==projectContext.available||!result.project.available))await loadSources('project');
+      }catch{}
+    }
+
+    function migratedSource(source){return source.previous_project_paths?.some(path=>path===source.cwd||path===source.project_root);}
+    function renderHistoryContext(vendor,source,readable=false){
+      const node=$('directory-'+vendor);node.replaceChildren();if(!source)return;
+      if(readable)node.append(element('span','历史可读','tag readable'));
+      if(source.original_directory_exists===false)node.append(element('span','原目录已失效','tag warm'));
+      if(migratedSource(source))node.append(element('span','已关联当前项目','tag subtle'));
+      if(source.is_worktree)node.append(element('span','独立工作副本','tag subtle'));
+      if(source.current_directory_exists!==undefined)node.append(element('span',source.current_directory_exists?'当前目录可用':'当前目录不可用','tag '+(source.current_directory_exists?'readable':'warm')));
+      const details=element('details',undefined,'directory-details');details.append(element('summary','查看目录与接续信息'));
+      details.append(element('p','原始目录：'+(source.cwd||'未知')),element('p','当前项目：'+(source.current_project_path||'尚未关联项目')),
+        element('p','历史中的路径与代码保留原文。在当前目录继续会准备新的历史分支命令。'));node.append(details);
+    }
+
+    function addFileReferences(row,text,source){
+      if(!source.current_project_path||!source.previous_project_paths?.length)return;
+      const paths=new Set();
+      for(const root of [...source.previous_project_paths,source.current_project_path]){
+        let start=text.indexOf(root);
+        while(start>=0&&paths.size<3){
+          let end=start+root.length;const quote=text[start-1];
+          if(['`','"',"'"].includes(quote)){const close=text.indexOf(quote,end);if(close>=0&&!text.slice(end,close).includes('\n'))end=close;}
+          if(end===start+root.length){const tail=text.slice(end);const stop=tail.search(/[\s`"'<>()\[\]{}，。；]/u);end+=stop<0?tail.length:stop;}
+          const path=text.slice(start,end).replace(/[),.;]+$/,'').replace(/:\d+(?::\d+)?$/,'');
+          if(path===root||path.startsWith(root+'/'))paths.add(path);
+          start=text.indexOf(root,end||start+1);
+        }
+      }
+      if(!paths.size)return;
+      const references=element('div',undefined,'message-references');
+      for(const path of paths){const button=element('button','在访达中显示 '+(path.split('/').pop()||'项目文件夹'));button.type='button';button.title='原引用：'+path+'\n将检查当前项目中的对应位置';
+        button.addEventListener('click',async()=>{button.disabled=true;const status=element('span','正在定位…','reference-state');references.querySelector('.reference-state')?.remove();references.append(status);try{const result=await api('/v1/projects/resolve-file',{project:source.current_project_path,original_path:path});if(!result.exists){status.textContent='当前项目未找到该文件，历史引用仍保留。';return;}await api('/v1/local/reveal-file',{project:source.current_project_path,original_path:path});status.textContent='已在访达中显示：'+result.path;}catch(error){status.textContent=error.message;}finally{button.disabled=false;}});references.append(button);}
+      row.append(references);
+    }
+
+    function isPairedTask(task){
+      return Boolean(task?.endpoints?.codex&&task?.endpoints?.claude&&!task.live?.enabled);
+    }
+    function taskMatchesSource(task,source){
+      const endpoint=task.endpoints?.[source.source];
+      return Boolean(endpoint&&(endpoint.cwd||task.project)===source.cwd&&
+        (endpoint.session_id===source.session_id||source.prior_session_ids?.includes(endpoint.session_id)));
+    }
+    function taskForSource(source){
+      if(!source)return null;
+      const matches=tasks.filter(task=>!task.live?.enabled&&taskMatchesSource(task,source));
+      return matches.find(isPairedTask)||matches[0]||null;
+    }
+    function sourceTitle(source,task=taskForSource(source)){
+      if(isPairedTask(task))return task.title;
+      return source?.title||source?.session_id||'';
+    }
+    function sharedTasksInScope(){
+      const path=$('project').value.trim();
+      const choice=knownChoices.get(path);
+      const paths=sourceScope==='project'?[path,...(choice?.previous_paths||[])]:[];
+      return tasks.filter(task=>isPairedTask(task)&&(paths.includes(task.project)||
+        sources.some(source=>taskMatchesSource(task,source))));
+    }
+    function renderSharing(){
+      const count=sharedTasksInScope().length;
+      $('shared-overview-title').textContent=sourceScope==='recent'?'最近会话中的共享':'本项目共享会话';
+      $('shared-overview-status').textContent=count?count+' 组 Codex ↔ Claude 配对':'暂无已配对的会话';
+      $('shared-only').setAttribute('aria-pressed',String(sharedOnly));
+      $('shared-only').textContent=sharedOnly?'显示全部':'仅看共享';
+      for(const vendor of paneVendors){
+        const source=sources[panes[vendor].index];
+        const task=taskForSource(source);
+        const title=sourceTitle(source,task);
+        const heading=$('history-title-'+vendor);
+        heading.textContent=title||'选择一条 '+names[vendor]+' 对话';
+        heading.title=source?title+'\n'+(source.cwd||''):'';
+        const pair=$('shared-'+vendor);
+        pair.hidden=!isPairedTask(task);
+        if(pair.hidden)continue;
+        const label=names[otherVendor[vendor]]+' · '+title;
+        const name=$('shared-name-'+vendor);
+        name.textContent=label;name.title=label;
+      }
+    }
+    function selectSharedSources(){
+      if(!sharedOnly)return;
+      for(const vendor of paneVendors){
+        const state=panes[vendor];
+        if(isPairedTask(taskForSource(sources[state.index])))continue;
+        const index=sources.findIndex(source=>source.source===vendor&&isPairedTask(taskForSource(source)));
+        if(index<0&&state.index===null)continue;
+        if(index<0){resetPane(vendor);continue;}
+        state.index=index;
+        loadPaneHistory(vendor);
+      }
+    }
+    function showTask(task){
+      selected=task;$('activation').hidden=true;$('retry').hidden=true;
+      if(task){$('task-title').textContent=task.title;$('task-project').textContent=task.project;}
+      renderSyncState(task);renderTasks();setBusy(busy);
+    }
+    function renderSyncState(task){
+      const state=task?.sync;
+      const last=state?.last_transfer;
+      $('sync-state').textContent=task?.live?.enabled?'旧版接续任务已停用。':
+        last?'上次接力：'+names[last.target]+' · '+(last.in_place?'已追加到原会话':last.reused_existing?'复用已有会话':'已同步'):
+        '点击同步按钮发起接力。';
+      const desktop=task?.desktop;
+      $('desktop-state').hidden=!desktop||Boolean(task?.live?.enabled);
+      $('desktop-state').textContent=desktop?'Claude Desktop · '+desktop.message:'';
+      $('desktop-state').dataset.error=String(desktop?.status==='error');
+      $('open-desktop').hidden=!desktop||desktop.status==='disabled'||Boolean(task?.live?.enabled);
+      $('open-codex-desktop').hidden=!task?.endpoints?.codex||Boolean(task?.live?.enabled);
+      $('sync-latest').hidden=!state?.last_transfer;
+    }
+    async function openTask(task){
+      if(busy)return;
+      const project=task.endpoints?.codex?.cwd||task.project;
+      if(sourceScope!=='project'||$('project').value.trim()!==project){$('project').value=project;await loadSources('project');}
+      const current=tasks.find(current=>current.id===task.id);
+      if(current)chooseTask(current);
+    }
+    function chooseTask(task,refreshVendor,newClaude=false){
+      if(!isPairedTask(task))sharedOnly=false;
+      for(const vendor of paneVendors){
+        const endpoint=task.endpoints?.[vendor];if(!endpoint)continue;
+        const cwd=endpoint.cwd||task.project;
+        let index=sources.findIndex(source=>source.source===vendor&&source.session_id===endpoint.session_id);
+        if(index<0&&vendor==='claude'){
+          index=sources.findIndex(source=>source.source===vendor&&taskMatchesSource(task,source));
+          // An old shared task must not add a retired Desktop branch back to the list.
+          if(index<0&&claudeDesktopOnly&&!newClaude){
+            resetPane(vendor);continue;
+          }
+        }
+        if(index<0){
+          // A newly linked session belongs at the top of the recent-first list.
+          sources.unshift({source:vendor,session_id:endpoint.session_id,cwd,title:endpoint.title||task.title});
+          for(const pane of Object.values(panes))if(pane.index!==null)pane.index++;
+          $('list-'+vendor).scrollTop=0;
+          index=0;
+        }
+        const moved=sources[index].cwd!==cwd;
+        if(moved)sources[index]={...sources[index],cwd};
+        if(panes[vendor].index!==index||vendor===refreshVendor||moved){panes[vendor].index=index;loadPaneHistory(vendor);}
+      }
+      renderSources();showTask(task);
+    }
+    function renderTasks(){
+      const list=$('tasks');
+      const focusId=list.contains(document.activeElement)?document.activeElement.dataset.taskId:null;
+      const scrollTop=list.scrollTop;
+      $('task-count').textContent=tasks.length;
+      $('task-count').hidden=!tasks.length;
+      const shown=drawerOnlyScoped?sharedTasksInScope():tasks;
+      $('shared-tasks-title').textContent=drawerOnlyScoped?
+        (sourceScope==='recent'?'最近会话的共享任务':'本项目共享任务'):'共享任务';
+      $('detail').hidden=!shown.some(task=>task.id===selected?.id);
+      list.replaceChildren();
+      if(!shown.length){
+        list.append(element('div',drawerOnlyScoped?'暂无已配对的会话。':'首次同步对话后，接力会话会出现在这里。','empty'));
+        return;
+      }
+      for(const task of shown){
+        const active=selected?.id===task.id;
+        const button=element('button',undefined,'task'+(active?' selected':''));
+        button.type='button';button.disabled=busy;button.title=task.project;
+        button.dataset.taskId=task.id;button.setAttribute('aria-pressed',String(active));
+        const marker=element('span',undefined,'task-marker');marker.append(icon('task'));
+        const title=element('span',undefined,'task-text');
+        title.append(element('span',task.title,'task-title'),element('span',task.project.split('/').filter(Boolean).pop()||task.project,'task-sub'));
+        button.append(marker,title,element('span',names[task.active_vendor],'tag '+(task.active_vendor==='claude'?'warm':'green')));
+        button.addEventListener('click',()=>{if(drawerOnlyScoped)chooseTask(task);else openTask(task);});
+        list.append(button);
+      }
+      list.scrollTop=scrollTop;
+      if(focusId)[...list.children].find(item=>item.dataset.taskId===focusId)?.focus({preventScroll:true});
+    }
+    async function refreshTasks(){
+      const value=await api('/v1/conversations');
+      tasks=value.conversations;
+      selectSharedSources();
+      showTask(tasks.find(task=>task.id===selected?.id)||null);
+      renderSources();
+    }
+    let checkingBindings=false;
+    async function checkBindings(){
+      if(busy||document.hidden||checkingBindings||!tasks.length)return;
+      const previous=tasks;
+      checkingBindings=true;
+      try{
+        const value=await api('/v1/conversations');
+        if(busy||tasks!==previous)return;
+        const removed=previous.filter(task=>!value.conversations.some(item=>item.id===task.id));
+        if(!removed.length)return;
+        tasks=value.conversations;
+        if(removed.some(task=>task.id===lastOperation?.conversation))lastOperation=null;
+        if(removed.some(task=>task.id===unlinkDialog.dataset.task))unlinkDialog.close();
+        if(sharedOnly&&!sharedTasksInScope().length)sharedOnly=false;
+        await loadSources(sourceScope);
+        notice('已解除失效的共享绑定，保留另一端的原生会话。');
+      }catch{ /* A failed refresh is never evidence of deletion. */ }
+      finally{checkingBindings=false;}
+    }
+    function chooseSource(index){
+      const source=sources[index];if(!source)return;
+      const state=panes[source.source];const changed=state.index!==index;state.index=index;
+      renderSources(source.source);showTask(taskForSource(source)||null);
+      if(changed||!state.hash)loadPaneHistory(source.source);
+    }
+    function updateStats(){
+      const counted=sharedOnly?sources.filter(source=>isPairedTask(taskForSource(source))):sources;
+      $('comparison-count').textContent='共 '+counted.length+' 条';
+      for(const vendor of paneVendors)$('pane-count-'+vendor).textContent=counted.filter(source=>source.source===vendor).length;
+    }
+    function updateListRange(vendor){
+      const list=$('list-'+vendor);const rows=[...list.querySelectorAll('.source-item')];const total=rows.length;
+      if(!total){$('list-range-'+vendor).textContent='0 条对话';$('list-hint-'+vendor).textContent='';return;}
+      const bounds=list.getBoundingClientRect();
+      const visible=rows.map((row,index)=>({index,rect:row.getBoundingClientRect()}))
+        .filter(({rect})=>rect.top>=bounds.top-1&&rect.bottom<=bounds.bottom+1);
+      const first=visible.length?visible[0].index+1:1;
+      const last=visible.length?visible[visible.length-1].index+1:first;
+      $('list-range-'+vendor).textContent='显示 '+first+'–'+Math.max(first,last)+' / '+total+' 条';
+      $('list-hint-'+vendor).textContent=list.scrollHeight>list.clientHeight+1?'滚动查看更多':'已显示全部会话';
+    }
+    function updateListLayout(){
+      const counts=paneVendors.map(vendor=>$('list-'+vendor).querySelectorAll('.source-item').length);
+      document.querySelector('.comparison-grid').style.setProperty('--conversation-count',String(Math.max(2,...counts)));
+      for(const vendor of paneVendors)updateListRange(vendor);
+    }
+    function renderSources(onlyVendor,resetScroll=false){
+      updateStats();renderSharing();
+      for(const vendor of onlyVendor?[onlyVendor]:paneVendors){
+        const list=$('list-'+vendor);const scrollTop=resetScroll?0:list.scrollTop;
+        const focusIndex=list.contains(document.activeElement)?document.activeElement.dataset.sourceIndex:null;
+        list.replaceChildren();
+        const query=$('search-'+vendor).value.trim().toLocaleLowerCase();
+        const visible=sources.map((source,index)=>{
+          const task=taskForSource(source);
+          return {source,index,task,title:sourceTitle(source,task)};
+        }).filter(({source,task,title})=>
+          source.source===vendor&&(!sharedOnly||isPairedTask(task))&&
+          (!query||[title,source.title,source.cwd,source.current_project_path,...(source.previous_project_paths||[])].some(value=>(value||'').toLocaleLowerCase().includes(query))));
+        if(!visible.length){
+          const message=query?'没有找到匹配对话。':sharedOnly?'暂无 '+names[vendor]+' 共享会话。':'这个项目暂无 '+names[vendor]+' 对话。';
+          list.append(element('div',message,'empty'));continue;
+        }
+        for(const {source,index,task,title} of visible){
+          const button=element('button',undefined,'source-item');button.type='button';button.disabled=busy;button.dataset.sourceIndex=String(index);button.title=title;button.setAttribute('aria-pressed',String(panes[vendor].index===index));
+          const text=element('span',undefined,'source-text');text.append(element('span',title,'source-title'));
+          const meta=element('span',undefined,'source-meta');
+          if(isPairedTask(task))meta.append(element('span','共享会话','tag shared-badge'));
+          else if(task)meta.append(element('span','待配对','tag unpaired-badge'));
+          if(source.is_current)meta.append(element('span','本次对话','tag'));
+          if(source.is_fork)meta.append(element('span','独立分支','tag subtle'));
+          if(source.is_worktree)meta.append(element('span','独立工作副本','tag warm'));
+          if(migratedSource(source))meta.append(element('span','迁移前的对话','tag subtle'));
+          else if(source.original_directory_exists===false)meta.append(element('span','原目录已失效','tag warm'));
+          else if(source.original_directory_differs)meta.append(element('span','原始目录不同','tag subtle'));
+          if(!meta.childElementCount)meta.append(element('span',sourceScope==='recent'?(source.cwd||''):'原生会话'));
+          text.append(meta);button.append(text);
+          if(source.updated_at){const when=new Date(source.updated_at*1000);const time=element('time',when.toLocaleString('zh-CN',{month:'2-digit',day:'2-digit'}),'source-time');time.dateTime=when.toISOString();time.title=when.toLocaleString('zh-CN');button.append(time);}
+          button.addEventListener('click',()=>chooseSource(index));list.append(button);
+        }
+        list.scrollTop=scrollTop;
+        if(focusIndex!==null&&focusIndex!==undefined){const focused=[...list.querySelectorAll('.source-item')].find(row=>row.dataset.sourceIndex===focusIndex);focused?.focus({preventScroll:true});}
+      }
+      updateListLayout();
+    }
+    function projectParentLabel(choice,group){
+      const parent=path=>path.split('/').filter(Boolean).slice(0,-1);
+      const parts=parent(choice.path);
+      for(let depth=2;depth<parts.length;depth++){
+        const label=parts.slice(-depth).join('/');
+        if(group.every(other=>other.path===choice.path||parent(other.path).slice(-depth).join('/')!==label))return label;
+      }
+      return '/'+parts.join('/');
+    }
+    function projectListStatus(text,error=false){
+      const status=$('project-list-status');
+      status.textContent=text;status.hidden=!text;status.dataset.error=String(error);
+    }
+    function renderProjectList(){
+      const current=$('project').value.trim();
+      const query=$('project-search').value.trim().toLocaleLowerCase();
+      const list=$('project-list'),scrollTop=list.scrollTop,scrollLeft=list.scrollLeft;
+      const all=[...knownChoices.values()];
+      const visible=all.filter(choice=>!choice.sidebar_hidden);
+      const removed=all.filter(choice=>choice.sidebar_hidden);
+      if(!removed.length)showRemovedProjects=false;
+      const manage=$('manage-projects');
+      manage.hidden=showRemovedProjects;
+      manage.setAttribute('aria-pressed',String(managingProjects));
+      manage.textContent=managingProjects?'完成':'整理';
+      const removedToggle=$('toggle-removed');
+      removedToggle.hidden=!removed.length;
+      removedToggle.setAttribute('aria-pressed',String(showRemovedProjects));
+      removedToggle.textContent=showRemovedProjects?'返回项目':'已移除（'+removed.length+'）';
+      const unavailable=visible.filter(choice=>!choice.available).length;
+      const toggle=$('toggle-unavailable'),showUnavailable=toggle.getAttribute('aria-pressed')==='true';
+      toggle.hidden=showRemovedProjects||!unavailable;
+      toggle.textContent=(showUnavailable?'隐藏':'显示')+'失效目录（'+unavailable+'）';
+      const visibleChoices=visible.filter(choice=>choice.available||showUnavailable||(sourceScope==='project'&&choice.path===current));
+      const choices=showRemovedProjects?removed:visibleChoices;
+      const groups=new Map();
+      for(const choice of all){
+        if(!groups.has(choice.name))groups.set(choice.name,[]);
+        groups.get(choice.name).push(choice);
+      }
+      list.replaceChildren();
+      list.dataset.editing=String(showRemovedProjects||managingProjects);
+      list.setAttribute('aria-label',showRemovedProjects?'已移除的项目':'项目文件夹');
+      $('project-count').textContent=visibleChoices.length;
+      for(const choice of choices){
+        if(query&&![choice.name,choice.path].some(value=>value.toLocaleLowerCase().includes(query)))continue;
+        const row=element('div',undefined,'project-row');
+        if(choice.project_id)row.dataset.projectId=choice.project_id;
+        const button=element('button',undefined,'project-item');
+        button.type='button';button.title=choice.path+(choice.available?'':'（目录已失效）');
+        button.disabled=busy;button.dataset.unavailable=String(!choice.available);
+        const label=element('span',undefined,'project-label');
+        label.append(element('span',choice.name,'project-name'));
+        const group=groups.get(choice.name);
+        if(group.length>1||!choice.available){
+          const location=choice.available?projectParentLabel(choice,group):'目录已失效 · 点击查看并重新定位';
+          label.append(element('span',location,'project-location'));
+        }
+        button.append(icon('folder'),label);
+        if(choice.path===current&&sourceScope==='project'){
+          button.setAttribute('aria-current','page');
+          button.append(element('span',undefined,'project-dot'));
+        }
+        button.addEventListener('click',()=>{$('project').value=choice.path;loadSources('project');});
+        row.append(button);
+        if((showRemovedProjects||managingProjects)&&choice.project_id){
+          const action=element('button',choice.sidebar_hidden?'恢复':'移除','project-list-control project-action');
+          action.type='button';action.disabled=busy;action.dataset.removing=String(!choice.sidebar_hidden);
+          action.setAttribute('aria-label',(choice.sidebar_hidden?'恢复到项目列表：':'从项目列表移除：')+
+            choice.name+(group.length>1?'（'+choice.path+'）':''));
+          action.addEventListener('click',()=>changeProjectVisibility(choice,action));
+          row.append(action);
+        }
+        list.append(row);
+      }
+      if(!list.childElementCount)list.append(element('div',query?'没有匹配的项目':'列表中没有项目','project-empty'));
+      list.scrollTop=scrollTop;list.scrollLeft=scrollLeft;
+      const active=list.querySelector('[aria-current="page"]');const key=sourceScope+':'+current;
+      if(active&&!query&&key!==lastHighlightedProject)active.scrollIntoView({block:'nearest',inline:'nearest'});
+      lastHighlightedProject=active?key:null;
+    }
+    function renderProjectOptions(){
+      const available=[...knownChoices.values()].filter(choice=>choice.available&&!choice.sidebar_hidden);
+      $('known-projects').replaceChildren(...available.map(choice=>{
+        const option=element('option');option.value=choice.path;return option;
+      }));
+      renderProjectList();
+    }
+    async function changeProjectVisibility(choice,action){
+      if(busy)return;
+      const hidden=!choice.sidebar_hidden;
+      const actionIndex=[...$('project-list').querySelectorAll('.project-action')].indexOf(action);
+      setBusy(true);
+      try{
+        const result=await api('/v1/projects/sidebar',{project_id:choice.project_id,hidden});
+        choice.sidebar_hidden=result.sidebar_hidden;
+        projectListStatus(hidden?'已从列表移除「'+choice.name+'」。':'已恢复「'+choice.name+'」。');
+      }catch(error){
+        projectListStatus(error.message,true);
+      }finally{
+        setBusy(false);
+        renderProjectOptions();
+        const actions=$('project-list').querySelectorAll('.project-action');
+        const next=actions[Math.min(actionIndex,actions.length-1)]||
+          $(showRemovedProjects?'toggle-removed':'manage-projects');
+        next.focus({preventScroll:true});
+      }
+    }
+    function renderProjects(value){
+      knownChoices.clear();
+      for(const choice of value.project_choices||[])knownChoices.set(choice.path,choice);
+      // A folder pick can add a project before the catalog has a choice for it.
+      const path=value.project;
+      if(path&&openedFolders.has(path)&&!knownChoices.has(path))knownChoices.set(path,{path,name:path.split('/').filter(Boolean).pop()||path,available:true});
+      renderProjectOptions();renderHeading();
+    }
+    function renderHeading(){
+      const current=$('project').value.trim();const name=knownChoices.get(current)?.name||current.split('/').filter(Boolean).pop()||'项目工作台';
+      $('workspace-title').textContent=sourceScope==='recent'?'最近对话':name;
+      $('breadcrumb-project').textContent=sourceScope==='recent'?'最近会话':name;
+      $('project-path').textContent=sourceScope==='recent'?'左右独立选择，比较 Codex 与 Claude 的最近对话。':current;$('project-path').title=current;
+      $('page-eyebrow').textContent=sourceScope==='recent'?'RECENT CONVERSATIONS':'PROJECT WORKSPACE';
+      $('scope-project').classList.toggle('active',sourceScope==='project');$('recent').classList.toggle('active',sourceScope==='recent');
+    }
+    async function loadSources(scope='project',{openFolder=false,restoreProject=null}={}){
+      if(busy)return;
+      migrationEpoch++;migrationPreview=null;
+      const previous=Object.fromEntries(paneVendors.map(v=>[v,sources[panes[v].index]?.session_id]));
+      if(scope!==sourceScope||(projectContext&&$('project').value.trim()!==projectContext.current_path))sharedOnly=false;
+      sourceScope=scope;setBusy(true);sources=[];
+      renderSharing();
+      for(const vendor of paneVendors){resetPane(vendor);$('list-'+vendor).replaceChildren(element('div',undefined,'skeleton'));}
+      updateListLayout();
+      showTask(null);updateStats();renderHeading();renderProjectList();notice('');
+      try{
+        let project=$('project').value.trim();
+        const query={scope,vendor:'both'};if(scope==='project')query.project=project;
+        const [bindings,listing]=await Promise.all([api('/v1/conversations'),api('/v1/sessions?'+new URLSearchParams(query))]);
+        tasks=bindings.conversations;
+        let value=listing;
+        if(scope==='project'&&value.project){project=value.project;$('project').value=project;}
+        if(openFolder&&scope==='project'&&value.project)openedFolders.add(value.project);
+        renderProjects(value);
+        const restored=knownChoices.get(restoreProject)||[...knownChoices.values()].find(choice=>choice.previous_paths?.includes(restoreProject));
+        if(scope==='project'&&restored?.path!==project&&restored?.project_id){
+          project=restored.path;$('project').value=project;query.project=project;
+          value=await api('/v1/sessions?'+new URLSearchParams(query));if(value.project){project=value.project;$('project').value=project;}renderProjects(value);
+        }
+        try{localStorage.setItem('bridge-project',project);localStorage.setItem('bridge-project-kind',openedFolders.has(project)?'manual':'catalog');}catch{}
+        const seen=new Set();
+        claudeDesktopOnly=Boolean(value.claude_desktop_only);
+        sources=(value.sessions||[]).filter(source=>{const key=source.source+':'+source.session_id;if(seen.has(key))return false;seen.add(key);return true;});
+        renderMigration(value);
+        for(const vendor of paneVendors){
+          const eligible=source=>source.source===vendor&&(!sharedOnly||isPairedTask(taskForSource(source)));
+          let index=sources.findIndex(source=>eligible(source)&&(source.session_id===previous[vendor]||
+            source.prior_session_ids?.includes(previous[vendor])));
+          if(index<0)index=sources.findIndex(source=>eligible(source)&&source.is_current);
+          if(index<0)index=sources.findIndex(eligible);
+          if(index>=0)panes[vendor].index=index;
+        }
+        const first=panes.codex.index??panes.claude.index;
+        renderSources();showTask(taskForSource(sources[first])||null);
+        for(const vendor of paneVendors)if(panes[vendor].index!==null)loadPaneHistory(vendor);
+        const errors=(value.errors||[]).map(error=>error.error).join('\n');if(errors)notice(errors,true);
+        return !errors;
+      }catch(error){notice(error.message,true);for(const vendor of paneVendors)emptyState($('list-'+vendor),'读取失败','点击刷新会话重试。');return false;}
+      finally{setBusy(false);}
+    }
+    function resetPane(vendor){
+      const state=panes[vendor];state.request++;state.index=null;state.loading=false;state.hash=null;state.next=null;state.loaded=0;
+      $('history-state-'+vendor).textContent='选中后在这里查看对话内容';$('history-state-'+vendor).className='pane-state';
+      emptyState($('history-'+vendor),'选择一条对话','内容将独立显示在这一栏。');$('more-'+vendor).hidden=true;
+      $('directory-'+vendor).replaceChildren();$('continuation-'+vendor).hidden=true;state.resuming=false;state.resumeRequest++;
+    }
+    function toolCard(message){
+      const tool=message.tool;
+      const card=element('details',undefined,'tool-card');
+      const summary=element('summary');
+      const phase={call:'调用',result:'结果',call_result:'调用与结果'}[tool.phase];
+      const name=element('strong',tool.name,'tool-name');name.title=tool.name;
+      if(tool.phase!=='result'&&message.text&&!message.text.startsWith('{')&&!message.text.startsWith('[')){
+        name.append(element('span',message.text.slice(0,100)));
+      }
+      summary.append(element('span',names[tool.source],'tool-source '+tool.source),
+        element('span',phase+(tool.is_error?' · 失败':''),'tool-phase'+(tool.is_error?' failed':'')),
+        name,element('small','历史记录 · 不执行'));
+      card.append(summary);
+      card.addEventListener('toggle',()=>{
+        if(!card.open||card.childElementCount>1)return;
+        const body=element('div',undefined,'tool-body');body.tabIndex=0;
+        const date=new Date(message.at);
+        const at=message.at&&!message.at.startsWith('1970-01-01')&&!isNaN(date.getTime())?date.toLocaleString('zh-CN'):'';
+        const meta=[tool.name,at,tool.call_id];
+        body.append(element('div',meta.filter(Boolean).join(' · ')));
+        function section(title,text){
+          body.append(element('strong',title),element('pre',text||'（空）'));
+        }
+        section(tool.phase==='result'?'工具结果':'调用参数',message.text);
+        if(tool.phase==='call_result')section('工具结果',tool.output);
+        card.append(body);
+      });
+      return card;
+    }
+    async function loadPaneHistory(vendor,append=false){
+      const state=panes[vendor];const source=sources[state.index];if(!source)return;
+      const request=++state.request;const offset=append?state.next:0;if(offset===null)return;
+      const sourceKey=source.source+':'+source.session_id;const previousHash=state.hash;
+      state.loading=true;
+      $('history-state-'+vendor).className='pane-state';$('history-state-'+vendor).textContent=append?'正在加载更多…':'正在读取原生对话…';
+      if(!append){state.loaded=0;state.hash=null;state.next=null;$('history-'+vendor).replaceChildren(element('div',undefined,'skeleton'));$('more-'+vendor).hidden=true;}
+      setBusy(busy);
+      if(!append){renderHistoryContext(vendor,source);$('continuation-'+vendor).hidden=true;}
+      try{
+        const query=new URLSearchParams({project:source.cwd,offset,limit:50,include_tools:true});
+        const result=await api('/v1/sessions/'+encodeURIComponent(vendor)+'/'+encodeURIComponent(source.session_id)+'/history?'+query);
+        if(request!==state.request||sourceKey!==sources[state.index]?.source+':'+sources[state.index]?.session_id)return;
+        if(append&&previousHash!==result.source_hash){state.loading=false;return loadPaneHistory(vendor);}
+        if(!append){$('history-'+vendor).replaceChildren();$('history-'+vendor).scrollTop=0;}
+        for(const message of result.history.messages){
+          if(message.kind==='tool_history'&&message.tool){
+            $('history-'+vendor).append(toolCard(message));continue;
+          }
+          const row=element('article',undefined,'message');row.dataset.role=message.role;
+          const heading=element('div',undefined,'message-heading');heading.append(element('span',message.role==='user'?'你':names[vendor],'role'));
+          if(message.at&&!message.at.startsWith('1970-01-01')){const date=new Date(message.at);if(!Number.isNaN(date.getTime())){const time=element('time',date.toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}));time.dateTime=date.toISOString();heading.append(time);}}
+          row.append(heading,element('pre',message.text));addFileReferences(row,message.text,source);$('history-'+vendor).append(row);
+        }
+        state.loaded+=result.history.messages.length;state.next=result.next_offset;state.hash=result.source_hash;
+        $('history-state-'+vendor).textContent=(result.is_running?'生成中 · ':'')+'已显示 '+state.loaded+' / '+result.total+' 条记录'+(result.is_running?' · 可刷新内容':'');
+        renderHistoryContext(vendor,source,true);
+        $('more-'+vendor).hidden=state.next===null;
+        if(!result.total)emptyState($('history-'+vendor),'还没有对话内容','这条会话暂时没有可展示的用户与助手消息。');
+      }catch(error){
+        if(request!==state.request)return;
+        $('history-state-'+vendor).textContent=error.message;$('history-state-'+vendor).className='pane-state error';
+        if(!append)emptyState($('history-'+vendor),'暂时无法读取内容','可点击右上角刷新重试；对话选择仍保留。');
+      }finally{if(request===state.request){state.loading=false;setBusy(busy);}}
+    }
+    for(const vendor of paneVendors){
+      $('continue-'+vendor).addEventListener('click',async()=>{
+        const state=panes[vendor],source=sources[state.index];if(busy||!source||state.resuming)return;
+        const request=++state.resumeRequest,epoch=migrationEpoch,key=source.session_id;
+        state.resuming=true;setBusy(busy);const output=$('continuation-'+vendor);output.hidden=false;output.textContent='正在检查当前目录与助手的接续能力…';
+        try{
+          const result=await api('/v1/sessions/'+encodeURIComponent(vendor)+'/'+encodeURIComponent(key)+'/continuation',{project:source.current_project_path,original_cwd:source.cwd});
+          if(request!==state.resumeRequest||epoch!==migrationEpoch||sources[state.index]?.session_id!==key)return;
+          const code=element('code',result.shell_command);const copy=element('button','复制接续命令');copy.type='button';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(result.shell_command);copy.textContent='已复制';}catch{copy.textContent='请选中上方命令复制';}});
+          output.replaceChildren(element('p','在终端执行后，将在 '+result.cwd+' 创建承接这段历史的新分支，保留原会话。'),code,copy);
+        }catch(error){if(request===state.resumeRequest&&epoch===migrationEpoch&&sources[state.index]?.session_id===key)output.textContent=error.message;}
+        finally{if(request===state.resumeRequest){state.resuming=false;setBusy(busy);}}
+      });
+      $('search-'+vendor).addEventListener('input',()=>renderSources(vendor,true));
+      $('list-'+vendor).addEventListener('scroll',()=>updateListRange(vendor),{passive:true});
+      $('refresh-history-'+vendor).addEventListener('click',()=>loadPaneHistory(vendor));
+      $('more-'+vendor).addEventListener('click',()=>loadPaneHistory(vendor,true));
+      $('handoff-'+vendor).addEventListener('click',()=>{
+        const source=sources[panes[vendor].index];
+        if(source)switchTask(otherVendor[vendor],{source});
+      });
+    }
+    $('toggle-lists').addEventListener('click',()=>{
+      const expanded=$('toggle-lists').getAttribute('aria-expanded')!=='true';
+      $('toggle-lists').setAttribute('aria-expanded',String(expanded));$('toggle-lists').textContent=expanded?'收起列表':'展开列表';
+      document.querySelector('.comparison-grid').classList.toggle('lists-expanded',expanded);
+      for(const vendor of paneVendors)updateListRange(vendor);
+    });
+    window.addEventListener('resize',()=>{for(const vendor of paneVendors)updateListRange(vendor);});
+    $('project-search').addEventListener('input',renderProjectList);
+    window.addEventListener('focus',checkProjectLocation);
+    window.addEventListener('focus',checkBindings);
+    document.addEventListener('visibilitychange',checkBindings);
+    setInterval(checkBindings,5000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkProjectLocation();});
+    $('change-project-location').addEventListener('click',()=>openRelocation(projectContext));
+    $('recovery-action').addEventListener('click',()=>{if(busy||!projectContext)return;if(!projectContext.available){openRelocation(projectContext);return;}$('project-migration').open=true;$('previous-project').focus();});
+    $('relocation-new').addEventListener('input',clearRelocationPreview);
+    $('relocation-form').addEventListener('submit',event=>{event.preventDefault();previewRelocation();});
+    $('relocation-pick').addEventListener('click',async()=>{
+      if(busy||!relocationProject)return;setBusy(true);let path=null;
+      $('relocation-preview').textContent='请在系统窗口中选择项目现在所在的文件夹。';
+      try{const result=await api('/v1/local/folder-picker',{initial_directory:relocationProject.current_path});path=result.path;}
+      catch(error){$('relocation-preview').textContent=error.message;}
+      finally{setBusy(false);}
+      if(path){$('relocation-new').value=path;clearRelocationPreview();await previewRelocation();}
+    });
+    $('relocation-save').addEventListener('click',async()=>{
+      if(busy||!relocationPreview||relocationPreview.current_path!==$('relocation-new').value.trim()||relocationPreview.previous_path!==relocationProject?.current_path)return;
+      const request={...relocationPreview,apply:true};setBusy(true);
+      try{const result=await api('/v1/projects/relocations',request);$('relocation-dialog').close();$('project').value=result.project.current_path;setBusy(false);if(await loadSources('project'))notice('项目新位置已记住，以后会连同更早的目录一起查找对话。');}
+      catch(error){$('relocation-preview').textContent=error.message;}finally{setBusy(false);}
+    });
+    $('relocation-cancel').addEventListener('click',()=>{if(!busy)$('relocation-dialog').close();});
+    $('relocation-dialog').addEventListener('cancel',event=>{if(busy)event.preventDefault();});
+    $('relocation-dialog').addEventListener('close',()=>{relocationProject=null;relocationPreview=null;$('relocation-save').disabled=true;});
+    $('previous-project').addEventListener('change',()=>{$('previous-path').value=$('previous-project').value;migrationPreview=null;$('save-migration').disabled=true;$('migration-preview').textContent='';});
+    $('previous-path').addEventListener('input',()=>{migrationPreview=null;$('save-migration').disabled=true;$('migration-preview').textContent='';});
+    $('migration-form').addEventListener('submit',async event=>{
+      event.preventDefault();if(busy||!projectContext)return;
+      const request={current_path:projectContext.current_path,previous_path:$('previous-path').value.trim()};setBusy(true);migrationPreview=null;
+      try{const result=await api('/v1/projects/relocations',request);migrationPreview=request;$('migration-preview').textContent='关联后：Codex '+result.session_counts.codex+' 条，Claude '+result.session_counts.claude+' 条。\n新目录：'+result.current_path+'\n旧目录：'+result.previous_path+'\n'+result.examples.map(item=>names[item.source]+' · '+item.title).join('\n')+'\n保存仅关联本控制台中的项目归属，不改动对话正文与原生文件。';}
+      catch(error){$('migration-preview').textContent=error.message;}finally{setBusy(false);}
+    });
+    $('save-migration').addEventListener('click',async()=>{
+      if(busy||!migrationPreview||migrationPreview.current_path!==projectContext?.current_path||migrationPreview.previous_path!==$('previous-path').value.trim())return;
+      const request={...migrationPreview,apply:true};setBusy(true);
+      try{await api('/v1/projects/relocations',request);setBusy(false);if(await loadSources('project'))notice('目录关联已保存，两端会话已重新归组。');}
+      catch(error){notice(error.message,true);}finally{setBusy(false);}
+    });
+    $('manage-projects').addEventListener('click',()=>{
+      if(busy)return;
+      managingProjects=!managingProjects;
+      projectListStatus(managingProjects?'移除只影响总控台的项目列表。':'');
+      renderProjectList();
+    });
+    $('toggle-removed').addEventListener('click',()=>{
+      if(busy)return;
+      showRemovedProjects=!showRemovedProjects;
+      $('project-search').value='';
+      projectListStatus('');
+      const list=$('project-list');
+      list.scrollTop=0;list.scrollLeft=0;
+      renderProjectList();
+    });
+    $('toggle-unavailable').addEventListener('click',()=>{const toggle=$('toggle-unavailable');toggle.setAttribute('aria-pressed',String(toggle.getAttribute('aria-pressed')!=='true'));renderProjectList();});
+    $('choose-folder').addEventListener('click',async()=>{
+      if(busy)return;
+      setBusy(true);$('choose-folder-label').textContent='正在选择文件夹…';notice('请在系统窗口中选择项目文件夹。');
+      let path=null;
+      try{const result=await api('/v1/local/folder-picker',{initial_directory:$('project').value.trim()||defaultProject});path=result.path;notice('');}
+      catch(error){notice(error.message,true);$('manual-project').open=true;}
+      finally{$('choose-folder-label').textContent='打开其他文件夹';setBusy(false);}
+      if(path){$('project').value=path;await loadSources('project',{openFolder:true});}
+    });
+    $('project-form').addEventListener('submit',event=>{event.preventDefault();loadSources('project',{openFolder:true});});
+    $('scope-project').addEventListener('click',()=>loadSources('project'));
+    $('recent').addEventListener('click',()=>loadSources('recent'));
+    $('reload-sources').addEventListener('click',()=>loadSources(sourceScope));
+    async function pollJob(job,target){
+      while(job.status!=='succeeded'&&job.status!=='failed'){
+        notice(job.reason||(job.status==='waiting-for-source'?'等待会话写入完成…':'正在同步到 '+names[target]+'…'));
+        await new Promise(resolve=>setTimeout(resolve,700));
+        job=await api('/v1/jobs/'+encodeURIComponent(job.id));
+      }
+      return job;
+    }
+    function showActivation(target,command){
+      $('activation-title').textContent='在终端继续 '+names[target]+' 会话';
+      const code=$('resume-command');
+      code.textContent=command.join(' ');
+      code.title=code.textContent;
+      $('activation').hidden=false;
+    }
+    async function switchTask(target,{source=null,retry=false}={}){
+      if((!source&&!selected&&!retry)||busy)return;
+      setBusy(true);
+      $('activation').hidden=true;
+      $('retry').hidden=true;
+      notice('正在准备同步到 '+names[target]+'…');
+      if(tasksDialog.open)tasksDialog.close();
+      try{
+        if(!retry){
+          lastOperation=null;
+          const known=source?taskForSource(source):selected;
+          const task=known?await api('/v1/conversations/'+encodeURIComponent(known.id)):await api('/v1/conversations',{
+            project:source.cwd,source_vendor:source.source,session_id:source.session_id,
+            title:(source.title||source.session_id).slice(0,200)
+          });
+          lastOperation={conversation:task.id,target,expected_revision:task.revision,request_id:crypto.randomUUID()};
+        }
+        const {conversation,...request}=lastOperation;
+        const queued=await api('/v1/conversations/'+encodeURIComponent(conversation)+'/switch-jobs',request);
+        const job=await pollJob(queued,target);
+        lastOperation=null;
+        if(job.status==='failed')throw Object.assign(new Error(job.error?.message||'同步失败'),{code:job.error?.code});
+        const {conversation:task,activation,conversion,reused_existing:reused}=job.result;
+        tasks=tasks.some(item=>item.id===task.id)?tasks.map(item=>item.id===task.id?task:item):[task,...tasks];
+        chooseTask(task,target,target==='claude'&&!reused&&!task.sync?.last_transfer?.in_place&&
+          ['opening','registered'].includes(task.desktop?.status));
+        showActivation(target,activation.resume_command);
+        const desktop=target==='claude'?task.desktop:activation.desktop;
+        const resultMessage=task.sync?.last_transfer?.in_place?task.sync.message:
+          (reused?'已复用 ':'已同步到 ')+names[target]+' 原生会话。';
+        notice(resultMessage+
+          (activation.project_assignment?' '+activation.project_assignment.message:'')+
+          (conversion?.reopen_claude&&desktop?.status!=='error'?'':desktop?' '+desktop.message:' 可在 '+names[target]+' 会话列表或终端继续。'));
+      }catch(error){
+        if(['binding_removed','not_found'].includes(error.code)){
+          lastOperation=null;
+          setBusy(false);
+          await loadSources(sourceScope);
+        }
+        notice(error.message,true);
+        $('retry').hidden=!lastOperation;
+      }finally{setBusy(false);}
+    }
+    $('to-codex').addEventListener('click',()=>switchTask('codex'));
+    $('to-claude').addEventListener('click',()=>switchTask('claude'));
+    $('retry').addEventListener('click',()=>lastOperation&&switchTask(lastOperation.target,{retry:true}));
+    $('dismiss-feedback').addEventListener('click',()=>{
+      notice('');
+      $('activation').hidden=true;
+    });
+    $('copy-command').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('resume-command').textContent);$('copy-command').textContent='已复制';setTimeout(()=>{$('copy-command').textContent='复制继续命令';},1800);}catch{notice('复制失败，请选中命令手动复制。',true);}});
+    function openTasksDrawer(scoped){
+      drawerOnlyScoped=scoped;
+      renderTasks();
+      const current=$('notice');
+      updateNotice($('tasks-notice'),busy?current.textContent:'',current.classList.contains('error'));
+      tasksDialog.showModal();
+    }
+    $('open-tasks').addEventListener('click',()=>openTasksDrawer(false));
+    $('open-project-shares').addEventListener('click',()=>openTasksDrawer(true));
+    $('shared-only').addEventListener('click',()=>{
+      if(busy)return;
+      sharedOnly=!sharedOnly;
+      if(sharedOnly){
+        selectSharedSources();
+        const first=panes.codex.index??panes.claude.index;
+        showTask(taskForSource(sources[first]));
+      }
+      renderSources(undefined,true);
+      setBusy(busy);
+    });
+    $('close-tasks').addEventListener('click',()=>tasksDialog.close());
+    $('refresh').addEventListener('click',async()=>{
+      if(busy)return;
+      setBusy(true);
+      try{await refreshTasks();notice('共享任务已刷新。');}
+      catch(error){notice(error.message,true);}
+      finally{setBusy(false);}
+    });
+    $('show-history').addEventListener('click',()=>{
+      if(!selected||busy)return;
+      chooseTask(selected);
+      tasksDialog.close();
+      const comparison=$('comparison');
+      comparison.focus({preventScroll:true});
+      const top=window.scrollY+comparison.getBoundingClientRect().top-$('command-bar').offsetHeight-12;
+      window.scrollTo({top,behavior:'instant'});
+    });
+    const unlinkDialog=$('unlink-dialog');
+    $('unlink-task').addEventListener('click',()=>{
+      if(!selected||busy)return;
+      unlinkDialog.dataset.task=selected.id;
+      $('unlink-task-name').textContent=selected.title;
+      $('unlink-feedback').hidden=true;
+      unlinkDialog.showModal();
+    });
+    $('unlink-cancel').addEventListener('click',()=>unlinkDialog.close());
+    unlinkDialog.addEventListener('cancel',event=>{if(busy)event.preventDefault();});
+    $('unlink-confirm').addEventListener('click',async()=>{
+      if(busy||!unlinkDialog.open)return;
+      const id=unlinkDialog.dataset.task;
+      const feedback=$('unlink-feedback');
+      setBusy(true);
+      feedback.textContent='正在解除共享…';
+      feedback.hidden=false;
+      try{
+        await api('/v1/conversations/'+encodeURIComponent(id)+'/unlink',{});
+        tasks=tasks.filter(task=>task.id!==id);
+        selectSharedSources();
+        if(lastOperation?.conversation===id)lastOperation=null;
+        unlinkDialog.close();
+        showTask(selected?.id===id?null:selected);
+        renderSources();
+        notice('已解除共享。Codex 和 Claude 的原生对话仍可各自查看和继续。');
+        if(tasksDialog.open)document.querySelector('.tasks-drawer-body').scrollTop=0;
+      }catch(error){
+        feedback.textContent=error.message;
+      }finally{
+        setBusy(false);
+      }
+    });
+    async function openTaskDesktop(vendor){
+      if(!selected||busy)return;
+      setBusy(true);
+      try{
+        const task=await api('/v1/conversations/'+encodeURIComponent(selected.id)+'/desktop/open',{vendor});
+        const result=vendor==='codex'?task.codex_desktop:task.desktop;
+        if(vendor==='claude'||task.project_assignment?.cwd){await refreshTasks();chooseTask(task);}
+        const project=task.project_assignment;
+        notice((project?project.message+' ':'')+result.message,result.status==='error');
+      }catch(error){notice(error.message,true);}
+      finally{setBusy(false);}
+    }
+    $('open-desktop').addEventListener('click',()=>openTaskDesktop('claude'));
+    $('open-codex-desktop').addEventListener('click',()=>openTaskDesktop('codex'));
+    $('sync-latest').addEventListener('click',()=>{
+      if(!selected||busy)return;
+      const transfer=selected.sync?.last_transfer;
+      if(!transfer)return;
+      chooseTask(selected,transfer.target);
+      showActivation(transfer.target,transfer.resume_command);
+      tasksDialog.close();
+    });
+    let savedProject=null,savedManual=false;
+    try{savedProject=localStorage.getItem('bridge-project');savedManual=localStorage.getItem('bridge-project-kind')==='manual';}catch{}
+    // Old versions persisted incidental worktree/cwd selections. Restore a
+    // catalog project only after discovery confirms it belongs to the list.
+    $('project').value=savedManual&&savedProject?savedProject:defaultProject;
+    try{const health=await api('/health');$('connection').textContent='本地服务已连接 · v'+health.version;await loadSources('project',{openFolder:savedManual,restoreProject:savedManual?null:savedProject});}catch(error){$('connection').textContent='服务未连接';$('connection').dataset.error='true';for(const vendor of paneVendors)emptyState($('list-'+vendor),'连接暂时中断','确认本地服务已启动后，刷新页面重试。');notice(error.message,true);}
+  </script>
+</body>
+</html>

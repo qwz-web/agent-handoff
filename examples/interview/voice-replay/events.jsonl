@@ -1,0 +1,12 @@
+{"event":"V01","session":"S1","req":41,"status":"ok","text":"打开主驾座椅加热"}
+{"event":"V02","session":"S1","req":41,"status":"ok","text":"打开主驾座椅加热"}
+{"event":"V03","session":"S2","req":41,"status":"ok","text":"打开副驾座椅加热"}
+{"event":"V04","session":"S1","req":42,"status":"timeout","text":"打开阅读灯"}
+{"event":"V05","session":"S1","req":42,"status":"ok","text":"打开阅读灯"}
+{"event":"V06","session":"S1","req":43,"status":"ok","text":"空调升高一度"}
+{"event":"V07","session":"S1","req":44,"status":"ok","text":"空调升高一度"}
+{"event":"V08","session":"S2","req":45,"status":"timeout","text":"打开氛围灯"}
+{"event":"V09","session":"S2","req":46,"status":"ok","text":"打开车内灯"}
+{"event":"V10","session":"S2","req":46,"status":"ok","text":"打开车内灯"}
+{"event":"V11","session":"S2","req":47,"status":"ok","text":"打开方向盘加热"}
+{"event":"V12","session":"S1","req":47,"status":"ok","text":"关闭座椅加热"}
